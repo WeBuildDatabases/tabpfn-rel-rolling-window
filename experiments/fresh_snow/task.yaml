@@ -1,0 +1,24 @@
+# Will a station have >= 1 inch (25 mm) of snow on the ground exactly 7 days after
+# the issue date D? Anchors are D+1 00:00, so features see readings up to and
+# including D (DFS cutoffs are strict), and the label is the reading on
+# anchor + 6 days = D + 7. Matches contest 1's target definition.
+database: database.yaml
+entity_table: stations
+entity_col: station_id
+time_col: timestamp
+target_col: snow_on_ground
+task_type: binary_classification
+timedelta: 7 days
+num_eval_timestamps: 18
+val_timestamp: '2023-11-10 00:00:00'
+test_timestamp: '2024-03-16 00:00:00'
+query: |
+  SELECT t.timestamp, s.station_id,
+    CAST(o.snwd >= 25 AS INTEGER) AS snow_on_ground
+  FROM timestamp_df t
+  JOIN daily_obs o ON o.obs_date = t.timestamp + INTERVAL '6 days'
+  JOIN stations s ON s.station_id = o.station_id
+  WHERE s.is_target = 1 AND o.snwd IS NOT NULL
+    AND ((month(o.obs_date) = 11 AND day(o.obs_date) >= 15)
+         OR month(o.obs_date) IN (12, 1, 2)
+         OR (month(o.obs_date) = 3 AND day(o.obs_date) <= 15))

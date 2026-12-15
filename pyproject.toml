@@ -56,6 +56,7 @@ explicit = true
 [tool.ruff]
 required-version = "==0.15.13"
 force-exclude = true
+extend-exclude = ["experiments"]
 line-length = 88
 target-version = "py310"
 

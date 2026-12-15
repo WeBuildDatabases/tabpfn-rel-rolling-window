@@ -6,6 +6,15 @@
 [![Documentation](https://img.shields.io/badge/docs-priorlabs.ai-blue)](https://docs.priorlabs.ai/capabilities/relational)
 [![Discord](https://img.shields.io/discord/1285598202732482621?color=7289da&label=Discord&logo=discord&logoColor=ffffff)](https://discord.gg/BHnX2Ptf4j)
 
+> [!NOTE]
+> **This is a fork of [PriorLabs/tabpfn-rel](https://github.com/PriorLabs/tabpfn-rel)
+> (v0.0.7) that adds opt-in rolling time-window features (`window_days`).**
+> Each prediction can see the last N days of its own history and of linked rows,
+> such as a weather station's neighbours. On a US snow forecast it cut error by
+> about 13% against stock with past labels on. See
+> [Rolling time windows](#rolling-time-windows-this-fork) and
+> [`experiments/fresh_snow`](experiments/fresh_snow/).
+
 TabPFN-Rel applies TabPFN to prediction tasks over relational databases. It follows
 relationships between tables, builds features with Deep Feature Synthesis, and
 uses TabPFN to predict outcomes for entities such as customers or sellers.
@@ -164,3 +173,28 @@ uv build
 
 Tests cover feature generation, context selection, temporal tuning and prediction
 without model downloads or hosted API calls.
+
+## Rolling time windows (this fork)
+
+Off by default. Use a windows model, or set `window_days` on any config:
+
+```python
+from tabpfn_rel import TabPFNRel, PredictiveContext, PredictiveQuery
+
+context = PredictiveContext.from_yaml("task.yaml", data_dir="data/")
+model = TabPFNRel(model="client-windows")      # or "local-windows"
+model.fit(context)
+preds = model.predict(PredictiveQuery(entities="all", at_timestamp="test_timestamp"))
+```
+
+| Knob | Default in the windows models | Meaning |
+|---|---|---|
+| `window_days` | `[7, 30]` | Rolling windows, in days before each anchor's cutoff |
+| `window_last_k` | `3` | Last k values of each numeric column |
+| `window_aggs` | `["mean", "max", "sum"]` | Summaries per window |
+| `window_linked` | `True` | Also summarise linked entities' events |
+| `window_columns` | `None` | Optional `{table: [columns]}` to limit width |
+
+Changes from upstream: `src/tabpfn_rel/windows.py` and `tests/test_windows.py`
+are new; `features.py`, `model.py`, `estimator.py` and `tests/test_package.py`
+were modified to wire them in. `experiments/` holds the snow forecast study.

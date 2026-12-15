@@ -1,0 +1,17 @@
+# Fresh Snow: NOAA GHCN-Daily stations, their daily readings, and links to nearby stations.
+stations:
+  pkey: station_id
+  path: stations.parquet
+  columns: [station_id, lat, lon, elev, state, is_target]
+daily_obs:
+  time_col: obs_date
+  path: daily_obs.parquet
+  fkeys:
+    station_id: stations
+  columns: [station_id, obs_date, snwd, snow, prcp, tmax, tmin]
+station_neighbors:
+  path: station_neighbors.parquet
+  fkeys:
+    station_id: stations
+    neighbor_id: stations
+  columns: [station_id, neighbor_id, rank, dist_km, elev_diff_m]

@@ -1,0 +1,2 @@
+paths: {raw: data/raw}
+data: {elements: [SNWD, SNOW, PRCP, TMAX, TMIN], first_year: 2019, last_year: 2025}

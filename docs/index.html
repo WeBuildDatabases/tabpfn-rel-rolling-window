@@ -3,244 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fresh Snow: TabPFN-Rel forgets last week</title>
+<title>Fresh Snow | Winter Almanac</title>
 <meta name="description" content="An opt-in rolling time-window feature for TabPFN-Rel, tested on a pre-registered 7-day snow forecast for 2,500 US and Canadian weather stations.">
 <style>
-@font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;src:url(caslon-regular.woff2) format("woff2")}
-@font-face{font-family:"Libre Caslon Text";font-weight:700;font-display:swap;src:url(caslon-bold.woff2) format("woff2")}
-@font-face{font-family:"Libre Caslon Text";font-style:italic;font-weight:400;font-display:swap;src:url(caslon-italic.woff2) format("woff2")}
-@font-face{font-family:"Pinyon Script";font-weight:400;font-display:swap;src:url(pinyon.woff2) format("woff2")}
-:root{color-scheme:light;--pine:#0f3b32;--lodge:#1e3a2f;--ink:#11201c;--mute:#53645f;--line:#d9e2de;--panel:#f4f8f6;--paper:#fbfaf6;--cran:#9a1a2e;--gold:#f3d9a4;--serif:"Libre Caslon Text",Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--lodge);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
-a{color:var(--pine);text-underline-offset:3px}
-.plaid{height:22px;background-color:#9a1a2e;background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(20,45,32,.55) 10px 20px,transparent 20px 30px,rgba(240,226,190,.55) 30px 32px,transparent 32px 40px),repeating-linear-gradient(0deg,transparent 0 5px,rgba(20,45,32,.55) 5px 10px,transparent 10px 15px,rgba(240,226,190,.45) 15px 16px,transparent 16px 22px)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
-nav{display:flex;flex-wrap:wrap;gap:6px 24px;padding:14px 0 0;font:600 14px var(--sans)}
-nav a{color:#e8decb;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px}
-nav a:hover{color:var(--gold);border-color:var(--gold)}
-.hero{padding:clamp(28px,4vw,52px) 0 clamp(24px,3vw,36px);color:#fbf8f1}
-.script{font:400 clamp(44px,6vw,68px)/1.05 "Pinyon Script",cursive;color:var(--gold);margin:0 0 .1em}
-h1{font:700 clamp(28px,3.8vw,44px)/1.12 var(--serif);letter-spacing:-.02em;margin:0 0 16px;color:#fbf8f1;max-width:22em}
-.lede{font:clamp(17px,1.7vw,20px)/1.55 var(--serif);color:#e8decb;margin:0;max-width:40em}
-.lede b{color:var(--gold);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0 0}
-.stat{border:1px solid rgba(243,217,164,.35);border-radius:10px;padding:14px 16px;background:rgba(255,255,255,.04)}
-.stat .n{font:700 clamp(30px,3.4vw,40px)/1 var(--serif);color:var(--gold)}
-.stat .t{display:block;margin-top:6px;font-size:14px;color:#e8decb;line-height:1.4}
-.panel{background:var(--paper);border-radius:12px;padding:clamp(20px,3.4vw,44px);margin-bottom:28px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
-h2{font:700 clamp(22px,2.4vw,29px)/1.2 var(--serif);color:var(--pine);margin:0 0 12px}
-h2 .kick{display:block;font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cran);margin-bottom:8px}
-h3{font:700 18px/1.3 var(--serif);color:var(--pine);margin:22px 0 6px}
-p{margin:0 0 14px;max-width:46em}
-.muted{color:var(--mute);font-size:14.5px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-.card h3{margin-top:0}
-.card.before{border-top:4px solid #b9c6c0}
-.card.after{border-top:4px solid #1e5a47}
-.card ul{margin:6px 0 0;padding-left:20px}
-.card li{margin:4px 0}
-.shape{font:14px/1.5 var(--mono);background:var(--panel);border-radius:6px;padding:6px 10px;display:inline-block;margin:4px 0 8px}
-pre{background:#13251f;color:#e8f0ec;border-radius:10px;padding:16px 18px;overflow-x:auto;font:14px/1.55 var(--mono);margin:12px 0 16px}
-pre .c{color:#9fb8ad}
-code{font:.9em var(--mono);background:var(--panel);border-radius:4px;padding:1px 5px}
-pre code{background:none;padding:0;font:inherit}
-.tbl-wrap{overflow-x:auto;margin:12px 0 18px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15.5px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;font-weight:600;color:var(--mute)}
-td.num,th.num{text-align:right;white-space:nowrap}
-tbody tr:nth-child(even){background:var(--panel)}
-tr.hl td{font-weight:700;color:var(--pine)}
-.bars{margin:14px 0 8px;display:grid;gap:10px}
-.brow{display:grid;grid-template-columns:minmax(150px,300px) 1fr;gap:14px;align-items:center;border-radius:6px}
-.brow:hover{background:var(--panel)}
-.bl{text-align:right;font-size:15px}
-.btrack{display:flex;align-items:center;gap:8px;border-left:1px solid #9aa9a3;min-height:28px}
-.bfill{display:block;height:26px;border-radius:0 4px 4px 0;background:#6f8f83}
-.ref .bfill{background:#b9c6c0}
-.best .bfill{background:#1e5a47}
-.bv{font-size:14.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.best .bl,.best .bv{font-weight:700;color:var(--pine)}
-@media (max-width:640px){.brow{grid-template-columns:1fr;gap:4px}.bl{text-align:left}}
-.chart{width:100%;height:auto;display:block;margin:10px 0 6px;font-family:var(--sans)}
-.chart .lab{font-size:14px;fill:var(--ink)}
-.chart .val{font-size:14px;fill:var(--mute);font-variant-numeric:tabular-nums}
-.chart .b{font-weight:700;fill:var(--pine)}
-.chart .axis{stroke:#9aa9a3;stroke-width:1}
-.chart .bar:hover rect[rx]{opacity:.85}
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
-.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.step .num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--pine);color:#fbf8f1;align-items:center;justify-content:center;font:600 13px var(--sans);margin-bottom:6px}
-.step b{display:block;color:var(--pine)}
-.step span{display:block;font-size:14.5px;color:var(--mute);margin-top:4px}
-.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px;list-style:none;padding:0}
-.story li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
-.story li b{display:block;font:700 13px var(--sans);color:var(--cran);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
-.story li.out{border-color:#1e5a47;background:#eef5f1}
-.honest{border-left:4px solid var(--cran);padding:2px 0 2px 16px;margin:16px 0}
-.honest h3{margin-top:0;color:var(--cran)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
-.btn{display:inline-block;background:var(--pine);color:#fbf8f1;text-decoration:none;border-radius:999px;padding:9px 18px;font:600 15px var(--sans)}
-.btn.ghost{background:#fff;color:var(--pine);border:1px solid var(--pine)}
-footer{color:#b9c6c0;font-size:14px;padding:4px 0 40px}
-footer a{color:var(--gold)}
-@media (max-width:560px){th,td{padding:7px 6px;font-size:14px}td:first-child{min-width:170px}body{font-size:16px}.chart .lab,.chart .val{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:#163d33;background:#fffef9;font:17px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.skip{position:absolute;left:-999px;top:0;background:#143e33;color:#fff;padding:8px 14px;z-index:2}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #982b25;outline-offset:2px}
+header.top{background:#143e33;color:#fff9e7}
+header.top:before{content:"";display:block;height:6px;background:repeating-linear-gradient(90deg,#173f3788 0 11px,transparent 11px 22px,#ffd88a88 22px 24px,transparent 24px 35px),#962d26}
+section,nav,header.top div,footer{width:min(90%,1060px);margin:auto}
+header.top div,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header.top div{padding:16px 0}
+header.top b{font:bold 24px Georgia,serif}
+header.top span{color:#ffdf9b;font-size:14px}
+.hero{background:#f9f6ec;position:relative;overflow:hidden}
+.hero section{position:relative;padding:48px 0}
+.hero p{max-width:49%;margin:0 0 12px}
+.hero p.sub{font-size:15.5px;color:#34544b}
+.hero>svg{position:absolute;right:0;height:100%;width:54%;top:0}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(42px,5.3vw,76px);margin:12px 0}
+h2{font-size:clamp(26px,3vw,38px);margin:10px 0 16px}
+h3{font-size:20px;letter-spacing:-.01em;margin:22px 0 6px}
+.eyebrow{display:block;text-transform:uppercase;letter-spacing:1.8px;color:#942d26;font:bold 12px/1.5 Arial,sans-serif}
+nav{justify-content:flex-start;gap:30px;border-bottom:1px solid #bfcec3}
+a{color:inherit;text-underline-offset:4px}
+nav a{padding:16px 0;text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover,nav a[aria-current=page]{color:#982b25;box-shadow:inset 0 -3px #982b25}
+main section{padding:32px 0}
+p{max-width:72ch;margin:12px 0}
+.pair{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:start}
+button{font:600 16px "Segoe UI",system-ui,Arial,sans-serif;color:inherit;background:transparent;cursor:pointer;border:1px solid #a3b6aa;border-radius:4px;padding:12px 16px}
+button:hover{background:#eff3eb}
+button[aria-pressed=true],#reveal{background:#143e33;color:#fff;border-color:#143e33}
+#options{display:grid;gap:8px;margin:18px 0}
+#options button{display:flex;justify-content:space-between;text-align:left;gap:12px;align-items:center}
+#options button b{flex:none}
+aside{background:#edf2ec;border-top:3px solid #143e33;padding:22px 26px}
+output{font:bold 62px Georgia,serif;letter-spacing:-3px;display:block}
+#why{min-height:78px}
+.note,footer{font-size:14px;color:#49625b}
+footer,details{border-top:1px solid #ccd6cf;padding:18px 0}
+summary{font-weight:650;cursor:pointer}
+details[open] summary{margin-bottom:6px}
+#score{margin:24px 0;max-width:850px}
+.line{margin:14px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.line span{width:240px}
+.line div{flex:1;background:#e4ebe6}
+.line i{display:block;background:#397660;height:17px}
+.line.reference i{background:#8b9f9c}
+.line.best i{background:#9d2925}
+.line b{min-width:48px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:10px 4px;border-bottom:1px solid #d1ddd4;vertical-align:top}
+th{font-weight:650}
+code{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+pre{white-space:pre-wrap;padding:18px;background:#143e33;color:#fff8df;font-size:14px}
+pre .c{color:#b9d0c4}
+ul.facts{padding-left:20px;margin:10px 0}
+ul.facts li{margin:4px 0}
+footer>a{display:inline-block;margin:5px 18px 5px 0}
+.visual{margin:22px 0;padding:clamp(16px,3vw,32px);background:#eef3ef;border-block:1px solid #cad9d0}
+.visual figcaption{font:700 21px Georgia,serif;margin-bottom:16px}
+.visual p{margin-bottom:0}
+.saving{display:flex;align-items:center;justify-content:space-between;margin:18px 0 4px;gap:12px;font-weight:600}
+.saving b{font:700 26px Georgia,serif;color:#143e33}
+.visual svg{display:block;width:100%;height:auto}
+.saving+svg{height:20px}
+.visual .key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:16px}
+.key span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;background:#286052}
+.key span+span:before{background:#a32b29}
+#method .route{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;align-items:start}
+.route div{position:relative}
+.route div+div:before{content:"→";color:#a32b29;position:absolute;left:-11%;top:34%;font-size:26px}
+.route b{display:block;font:700 20px Georgia,serif;margin-top:10px}
+.route p{font-size:15px;margin:5px 0}
+#calendar{border-top:1px solid #b9ccc0;margin-top:20px;padding-top:16px}
+#calendar button{padding:7px 13px;font-size:14px;margin-right:5px}
+#days{display:flex;gap:2px;margin:12px 0 6px}
+#days i{flex:1;height:21px;background:#ccd9d2}
+#days i.included{background:#286052}
+#days i:last-child{border-left:2px solid #9d2925;background:#fff7ee}
+#range{font-size:15px;font-weight:600}
+@media(max-width:760px){.pair{display:block}header.top b{font-size:18px}header.top span{font-size:11px}.hero section{padding:26px 0 40vw}.hero p{max-width:none}.hero>svg{width:100%;height:41vw;top:auto;bottom:0}nav{gap:0;justify-content:space-between}nav a{font-size:13px}aside{margin:16px 0}.line span{width:44%}.line{font-size:13px;gap:6px}#why{min-height:0}.eyebrow{font-size:11px}body{font-size:16px}}
+@media(max-width:670px){#method .route{display:block}.route div{display:grid;grid-template-columns:30% 1fr;gap:0 14px;align-items:center;margin-bottom:18px}.route svg{grid-row:1/3}.route b{margin:0;font-size:18px}.route div+div:before{display:none}.saving{font-size:15px}.saving b{font-size:22px}.visual .key{gap:6px 14px}.visual figcaption{font-size:19px}#days{gap:1px}}
+@media(max-width:600px){#score .line{flex-wrap:wrap;gap:5px}#score .line span{width:calc(100% - 58px)}#score .line div{order:3;flex:0 0 100%}main table{font-size:13px;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
-<div class="plaid" aria-hidden="true"></div>
-<div class="wrap">
-<nav aria-label="Sections"><a href="#problem">The gap</a><a href="#fix">The fix</a><a href="#test">The test</a><a href="#results">Results</a><a href="#eaton">One forecast</a><a href="#misses">Where it fell short</a><a href="#try">Try it</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div><b>✳ &nbsp;Winter Almanac</b><span>TabPFN-Rel &nbsp; / &nbsp; Improve it</span></div></header>
+<div class="hero"><svg viewBox="0 0 660 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="#f9f6ec"/><stop offset=".34" stop-color="#f9f6ec" stop-opacity="0"/></linearGradient><g id="fir"><path fill="#16483e" d="M0 0l-19 49 10-4-18 37 13-5-22 41 32-6v14h8v-14l32 6-22-41 13 5-18-37 10 4Z"/><path fill="#fffdf4" d="M0 0l-19 49 19-22 19 22ZM-10 46l-17 36 25-23 22 16-10-23-10-9Z"/></g><pattern id="snow" width="73" height="71" patternUnits="userSpaceOnUse"><circle cx="12" cy="19" r="1.8" fill="white"/><circle cx="59" cy="54" r="2.3" fill="white"/><circle cx="38" cy="8" r="1" fill="white"/></pattern></defs>
+<path fill="#bfd7d8" d="M0 0h660v320H0z"/><circle cx="375" cy="80" r="44" fill="#ffdfa1"/><path fill="#82a7ac" d="M0 190L243 66l103 88L498 77l180 114v130H0Z"/><path fill="#f7faf4" d="M166 119l77-53 63 54-56-27-18 14-10-10Z"/><path fill="#497877" d="M0 161Q208 97 349 176T680 116v205H0Z"/>
+<use href="#fir" transform="translate(525 16) scale(1.7)"/><use href="#fir" transform="translate(276 92)"/><use href="#fir" transform="translate(487 91)"/><path fill="#fffcf3" d="M0 218Q300 182 660 230v90H0Z"/>
+<path fill="#a1342b" d="M312 226v-66l48-45 50 45v66Z"/><path fill="#782921" d="M410 160h73v66h-73Z"/><path fill="#193e37" d="M357 115h80l55 50h-82Z"/><path fill="#fffdf4" d="M299 161l56-55h86l57 53h-88l-50-37-50 46Z"/><path fill="#1a413c" d="M345 226v-46h27v46Z"/><path fill="#ffdc83" d="M323 177h14v21h-14zm57 0h15v21h-15zm44 3h16v20h-16zm29 0h16v20h-16zm-100-35h14v16h-14z"/>
+<g stroke="#234d49" stroke-width="4" fill="none"><path d="M221 254V75m-28 22h60m-32-21 20 9-20 7m-15 58h30"/><path fill="#fffdf4" d="M204 113h34v36h-34zM205 121h32m-32 8h32m-32 9h32"/></g><path fill="#a23225" d="M220 60v23l-39-14Z"/><path fill="#cfdfdf" d="M160 320Q365 218 660 263v57Z"/><use href="#fir" transform="translate(602 7) scale(2.5)"/><use href="#fir" transform="translate(130 91) scale(1.8)"/><use href="#fir" transform="translate(504 180) scale(1.2)"/><path fill="url(#snow)" d="M0 0h660v320H0z"/><path fill="url(#fade)" d="M0 0h660v320H0z"/></svg>
+<section><span class="eyebrow">Michigan &nbsp; / &nbsp; Winter 2024–25</span><h1>Fresh Snow</h1><p>It snowed in Battle Creek. The ground was bare in Eaton Rapids, 33 miles away. Could Battle Creek’s weather reports help predict snow cover in Eaton Rapids?</p><p class="sub">We gave TabPFN-Rel, a model that learns from linked tables, a way to read the last week of reports from each station and its neighbors. On 40,439 historical forecasts, its error fell 12.8%.</p></section></div>
+<nav aria-label="Sections"><a href="#forecast">One forecast</a><a href="#winter">Winter results</a><a href="#method">How it works</a></nav>
+<main id="main">
 
-<header class="hero">
-  <p class="script">Fresh Snow</p>
-  <h1>TabPFN-Rel forgets last week. We gave it a memory.</h1>
-  <p class="lede">TabPFN-Rel summarises a linked table over <b>all of its history</b>, so a storm yesterday counts no more than one from three winters ago, and it never sees the readings of a station's neighbours. We added opt-in <b>rolling time windows</b>: the last 7 and 30 days of each entity's own rows, and of its linked entities' rows. On a pre-registered 7-day snow forecast, error fell by <b>about 13%</b> against the best existing setting.</p>
-  <div class="stats">
-    <div class="stat"><span class="n">12.8%</span><span class="t">less forecast error than stock with its past-label option on (95% CI 11.7–13.9%)</span></div>
-    <div class="stat"><span class="n">25.6%</span><span class="t">less error than plain stock TabPFN-Rel</span></div>
-    <div class="stat"><span class="n">9.5%</span><span class="t">extra gain from neighbour windows when the storm hit next door, not here</span></div>
-    <div class="stat"><span class="n">40,439</span><span class="t">forecasts scored on the whole 2024–25 winter, 2,500 stations</span></div>
-  </div>
-</header>
+<section id="forecast"><span class="eyebrow">Historical forecast &nbsp; / &nbsp; Eaton Rapids, Michigan</span><h2>Would there be at least an inch of snow on the ground a week later?</h2>
+<div class="pair"><div><p>We used three linked tables. One lists weather stations, another holds their daily readings, and the third shows which stations are near each other.</p><p>We added a way for TabPFN-Rel to summarize the last 7 and 30 days of readings at each station and its neighbors. This forecast was issued on Friday, January 10, 2025, for Friday, January 17. Pick a row to see how the forecast changed.</p>
+<div id="options" role="group" aria-label="Model version"><button type="button" aria-pressed="false" data-why="The original summaries covered the full history. They lacked a separate measure of last week’s snow at nearby stations.">Original TabPFN-Rel <b>19%</b></button><button type="button" aria-pressed="false" data-why="With past outcomes and recent local weather data, the estimate rose 18 percentage points above the original. This comparison combines two changes.">Add recent local weather data <b>37%</b></button><button type="button" aria-pressed="true" data-why="Data from nearby weather stations raised the estimate by 4 percentage points. The forecast still put the chance of snow below half.">Add data from nearby weather stations <b>41%</b></button></div></div>
+<aside aria-live="polite"><span class="eyebrow">Chance of at least one inch</span><output>41%</output><p id="why">Data from nearby weather stations raised the estimate by 4 percentage points. The forecast still put the chance of snow below half.</p><button type="button" id="reveal" aria-expanded="false" aria-controls="outcome">See what happened</button><p id="outcome" hidden><b>Four inches</b> covered the ground on January 17, 2025. The higher estimates were closer, though a 50% threshold would have missed the snow in all three versions.</p></aside></div>
+<p class="note">These are recorded forecasts from a past winter, not a live prediction. We chose the median case from 22 examples where a nearby station reported 4–12 inches of new snow, the local ground was bare and snow followed. It was picked as typical, not best.</p>
+<details id="eaton"><summary>What the stations reported that week</summary><ul class="facts">
+<li><b>Eaton Rapids:</b> bare ground all week, highs around 24°F, 0.2 inches of new snow on January 9.</li>
+<li><b>Lansing airport, 18 miles away:</b> 2.5 inches of new snow on January 10.</li>
+<li><b>Battle Creek, 33 miles away:</b> 4.3 inches of new snow and 5 inches on the ground.</li>
+<li><b>What the new summaries passed on:</b> nearby stations averaged 1.9 inches of new snow in the past week, with up to 5 inches on the ground.</li>
+<li><b>What happened:</b> 3.2 inches fell at Eaton Rapids on January 11, and 4 inches were on the ground on January 17.</li></ul></details>
+<details id="wyoming"><summary>The Wyoming example went the other way</summary><p>Our selection rule, written before testing, picked a Wyoming station where a neighbor reported 30 inches in one day. Adding neighboring readings lowered the probability from 52% to 46%. Snow arrived. The 30-inch report may be an error, but we kept the example because we said we would.</p></details>
+<p><a href="#winter">See all 40,439 forecasts →</a></p></section>
 
-<section class="panel" id="problem">
-  <h2><span class="kick">The gap</span>A spreadsheet would know about yesterday's storm. TabPFN-Rel doesn't.</h2>
-  <p>TabPFN-Rel follows the links between tables and builds features with Deep Feature Synthesis: for each entity it takes the max, min, mean, count and so on of its linked rows. Every one of those summaries covers <b>everything before the cutoff</b>. There is no "last 7 days" and no "last 3 readings".</p>
-  <p>It also stops one step short on link tables. A weather station links to its nearby stations, and those stations have their own daily readings. Stock DFS walks to a neighbour's fixed columns (where it is, how far away) but never reaches the neighbour's readings. On our three-table weather database, stock DFS at depth 4 built 66 columns, and not one of them was a neighbour's snowfall.</p>
-  <div class="two">
-    <div class="card before"><h3>What stock TabPFN-Rel sees</h3>
-      <ul><li>This station's average snow depth over all past winters</li><li>Its neighbours' distances and coordinates</li><li>Optionally, its own past labels</li></ul></div>
-    <div class="card after"><h3>What a forecaster would want</h3>
-      <ul><li>How much snow fell here in the last week, and the last 3 readings</li><li>How much fell at the stations next door in the last week</li><li>How many neighbours reported at all</li></ul></div>
-  </div>
-</section>
+<section id="winter"><span class="eyebrow">Winter 2024–25 &nbsp; / &nbsp; 40,439 historical forecasts</span>
+<h2>Recent local weather data made the biggest difference</h2>
+<p>At 2,500 stations, forecast error fell <strong>12.8%</strong> when we added recent readings from the station and its neighbors.</p>
+<figure class="visual"><figcaption>How much did each version reduce error?</figcaption>
+<div class="saving">Add recent local weather data <b>11.3%</b></div>
+<svg viewBox="0 0 150 10" preserveAspectRatio="none" aria-hidden="true"><rect width="150" height="10" fill="#dce5dd"/><rect width="113" height="10" fill="#286052"/></svg>
+<div class="saving">Add data from nearby weather stations <b>12.8%</b></div>
+<svg viewBox="0 0 150 10" preserveAspectRatio="none" aria-hidden="true"><rect width="150" height="10" fill="#dce5dd"/><rect width="113" height="10" fill="#286052"/><rect x="113" width="15" height="10" fill="#a32b29"/></svg>
+<div class="key"><span>Recent local weather data</span><span>Extra gain from nearby weather stations</span></div>
+<p class="note">Both bars compare with the strongest existing setting we tested, TabPFN-Rel with past outcomes. Longer bars mean less error.</p></figure>
+<p><b>When did data from nearby weather stations help most?</b> When a nearby station got at least two inches of new snow and the local station got none. Across those 1,270 forecasts, adding data from nearby stations cut error by <b>9.5%</b> compared with recent local weather data alone.</p>
+<p class="note">Training used about 33% more credits. We found no clear benefit when the local station went silent for a week.</p>
+<details id="results"><summary>See all six scores and the uncertainty ranges</summary>
+<p>With recent local weather data already included, adding data from nearby stations reduced the remaining error by 1.6%. That’s the same gain as the red segment above, measured against a different starting point. This was the main comparison in our pre-registered plan, and it cleared the bar we set in advance.</p>
+<div id="score"><b>Average Brier score</b> · Lower is better
+<div class="line reference"><span>Repeat today’s conditions</span><div><i style="width:99.4%"></i></div><b>0.159</b></div>
+<div class="line"><span>Original TabPFN-Rel</span><div><i style="width:85.6%"></i></div><b>0.137</b></div>
+<div class="line reference"><span>Station climate average</span><div><i style="width:75.6%"></i></div><b>0.121</b></div>
+<div class="line"><span>With past outcomes</span><div><i style="width:73.1%"></i></div><b>0.117</b></div>
+<div class="line"><span>Add recent local weather data</span><div><i style="width:65.0%"></i></div><b>0.104</b></div>
+<div class="line best"><span>Add data from nearby weather stations</span><div><i style="width:63.8%"></i></div><b>0.102</b></div>
+</div>
+<p class="note">Gray bars are simple references with no model. “Repeat today’s conditions” predicts snow in 7 days if there is snow now. The original TabPFN-Rel scored worse than the station’s climate average. With recent weather data, it beat every reference. “With past outcomes” is TabPFN-Rel’s existing option that adds each station’s past labels.</p>
+<div class="tbl"><table><thead><tr><th>Comparison</th><th>Error reduction</th><th>95% interval</th></tr></thead><tbody>
+<tr><td>Local and nearby weather data vs. past outcomes</td><td>12.8%</td><td>11.7–13.9%</td></tr>
+<tr><td>Recent local weather data vs. past outcomes</td><td>11.3%</td><td>10.4–12.4%</td></tr>
+<tr><td>Local and nearby weather data vs. local data alone (pre-registered test)</td><td>1.6%</td><td>1.3–1.9%</td></tr>
+<tr><td>Same, when a nearby station got at least 2 inches of new snow and the local station none (1,270 forecasts)</td><td>9.5%</td><td>Not computed</td></tr>
+<tr><td>Local and nearby weather data vs. original model</td><td>25.6%</td><td>23.7–27.7%</td></tr></tbody></table></div>
+<p class="note">Paired bootstrap intervals by station. Percentages use unrounded scores. A Brier score averages the squared difference between the forecast probability and the outcome, coded 0 or 1.</p></details>
+<details id="misses"><summary>Costs, missing reports and limits</summary>
+<p><b>No help when the station goes quiet.</b> For 300 forecasts with no local report in the preceding week, neither change showed a clear benefit. The interval for data from nearby stations ranged from 4% worse to 2% better. That is where nearby readings should have filled in, and they didn’t.</p>
+<p><b>Nearby stations add little on an ordinary day.</b> Most of the gain comes from a station’s own recent readings (11.3%). Nearby stations add 1.6% overall. They matter when the storm is next door.</p>
+<p><b>It costs more.</b> The default adds about 150 columns. The hosted fit used about 33% more credits, rising from 154,000 to 205,000 on roughly 207,000 training rows. The settings <code>window_columns</code>, <code>window_aggs</code> and <code>window_last_k</code> trim it.</p>
+<p><b>Scope.</b> Periods roll by whole days only. Fixed calendar ranges and longer chains of links are not covered. We tested one prediction task on one dataset.</p></details>
+<details id="checks"><summary>LightGBM and fixed-date checks</summary><p>LightGBM used the same feature tables. Its scores were 0.119 with past outcomes, 0.112 after adding recent local weather data and 0.111 after adding data from nearby weather stations. The order matches TabPFN-Rel with smaller steps, so the gain comes from the new features.</p>
+<p>When the database was frozen at one date, adding data from nearby weather stations also lowered error on all three dates chosen in advance. These three runs used the feature code from before a review fix to how nearby stations with no recent readings are counted. The main results above use the fixed code.</p>
+<div class="tbl"><table><thead><tr><th>Cutoff</th><th>Recent local weather data</th><th>Local data plus nearby stations’ data</th></tr></thead><tbody><tr><td>Dec 14, 2024</td><td>0.101</td><td>0.095</td></tr><tr><td>Jan 11, 2025</td><td>0.111</td><td>0.109</td></tr><tr><td>Feb 8, 2025</td><td>0.184</td><td>0.172</td></tr></tbody></table></div></details></section>
 
-<section class="panel" id="fix">
-  <h2><span class="kick">The fix</span>Rolling windows over two link shapes</h2>
-  <p>A new feature step sits beside TabPFN-Rel's existing calendar, history-lag and text steps. It is <b>off by default</b>; nothing changes until you set <code>window_days</code>. It finds two link shapes in the schema by itself:</p>
-  <div class="two">
-    <div class="card"><h3>Own events</h3>
-      <span class="shape">station ← daily readings</span>
-      <p class="muted">For each window: a row count and the mean, max and sum of every numeric column, plus the last <i>k</i> values and the age of the newest row.</p></div>
-    <div class="card"><h3>Linked entities' events</h3>
-      <span class="shape">station ← neighbours → station ← daily readings</span>
-      <p class="muted">The same summaries for each linked entity, combined with mean and max across them, plus how many linked entities had rows in the window.</p></div>
-  </div>
-  <p>Windows roll: <code>[7, 30]</code> means the 7 and 30 days before <i>each</i> forecast's own cutoff. Every summary reads only rows dated strictly before that cutoff, the same rule TabPFN-Rel's DFS join uses. Ten hand-checked tests on a toy three-station database cover the cutoff, the linked combine, missing links and row order.</p>
-<pre><code><span class="c"># one line to switch it on</span>
-model = TabPFNRel(model="client-windows")   <span class="c"># hosted TabPFN-4</span>
+<section id="method"><span class="eyebrow">TabPFN-Rel &nbsp; / &nbsp; How it works</span>
+<h2>What fell nearby last week?</h2>
+<p>The original model knew where nearby stations were. We added a way to see how much snow they’d measured recently.</p>
+<figure class="visual"><figcaption>Three tables, one forecast</figcaption>
+<div class="route">
+<div><svg viewBox="0 0 240 110" aria-hidden="true"><path fill="#d4e6e5" d="M0 0h240v110H0z"/><circle cx="168" cy="32" r="20" fill="#ffdb91"/><path d="M0 77Q64 24 151 67T240 46V110H0Z" fill="#8cafa9"/><path d="M0 82Q115 54 240 91v19H0" fill="#fffdf7"/><use href="#fir" transform="translate(48 18) scale(.55)"/><use href="#fir" transform="translate(197 40) scale(.44)"/><path stroke="#143e33" stroke-width="4" d="M116 90V13"/><path d="M117 13l32 9-32 10Z" fill="#a32b29"/><rect x="98" y="38" width="36" height="28" fill="#fff" stroke="#143e33" stroke-width="3"/><path stroke="#357262" stroke-width="2" d="M102 45h28m-28 7h28m-28 7h28"/></svg>
+<b>1. Pick a station</b><p>Start with Eaton Rapids, Michigan.</p></div>
+<div><svg viewBox="0 0 240 110" role="img" aria-label="Illustrative links from Eaton Rapids to five nearby stations"><rect width="240" height="110" fill="#d4e6e5"/><path d="M120 55L42 26M120 55L48 85M120 55L144 15M120 55L205 41M120 55L172 91" stroke="#286052" stroke-width="2" stroke-dasharray="5 3"/><g fill="#286052" stroke="#fff" stroke-width="3"><circle cx="42" cy="26" r="9"/><circle cx="48" cy="85" r="9"/><circle cx="144" cy="15" r="9"/><circle cx="205" cy="41" r="9"/><circle cx="172" cy="91" r="9"/><circle cx="120" cy="55" r="13" fill="#a32b29"/></g></svg>
+<b>2. Find nearby stations</b><p>Follow the links to up to five stations within about 62 miles.</p></div>
+<div><svg viewBox="0 0 240 110" aria-hidden="true"><rect width="240" height="110" fill="#d4e6e5"/><rect x="46" y="16" width="148" height="84" rx="5" fill="#fffdf7"/><path fill="#a32b29" d="M46 16h148v20H46z"/><path stroke="#143e33" stroke-linecap="round" stroke-width="5" d="M75 10v13m89-13v13"/><path stroke="#91afa2" stroke-width="2" d="M60 48h119M60 64h119M60 80h119M80 44v48m20-48v48m20-48v48m20-48v48m20-48v48"/><rect x="56" y="76" width="127" height="16" fill="#286052"/><path stroke="white" stroke-dasharray="3 15" stroke-width="6" d="M63 84h120"/></svg>
+<b>3. Read the reports</b><p>Summarize the last 7 and 30 days at each station.</p></div></div>
+<div id="calendar" role="group" aria-label="Time period"><button type="button" aria-pressed="true" data-days="7">Last 7 days</button><button type="button" aria-pressed="false" data-days="30">Last 30 days</button>
+<div id="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="included"></i><i class="included"></i><i class="included"></i><i class="included"></i><i class="included"></i><i class="included"></i><i class="included"></i><i></i></div>
+<div id="range" aria-live="polite">Jan 4–10 · 7 days of readings</div>
+<p class="note">The green days show the readings available when the forecast was issued on January 10, 2025, including that day’s reports. The red line marks the cutoff. The forecast is for snow cover on January 17, 2025.</p></div></figure>
+<details id="fix"><summary>What changed in the code?</summary><p>In our test, the original feature generator produced 66 columns at depth four. It included the locations of nearby stations. None of the columns captured how much snow had fallen at those stations, and every summary covered all history before the cutoff, so a storm last week counted no more than one from three winters ago.</p><p>The new step is off by default and finds two link patterns in the tables on its own: a station’s own readings (<code>station ← daily readings</code>) and its neighbors’ readings (<code>station ← neighbors → station ← daily readings</code>).</p><ol><li>Start with the station ID and the forecast date.</li><li>Use the station ID to find its recent readings. Count reports and calculate the mean, maximum and sum of numeric values. Keep the last three readings and the age of the newest report.</li><li>Use the neighbor table to find up to five nearby stations within about 62 miles. Repeat the calculation for each. Combine their summaries using the mean and maximum, and count how many stations reported.</li></ol><p>The 7-day and 30-day periods move with each forecast. Only rows dated before the cutoff qualify, the same rule TabPFN-Rel already uses. Ten small tests on a three-station example check the date boundary, missing links, row order and combined summaries.</p></details>
+<details id="test"><summary>How we ran the study</summary><p>We used 5.7 million NOAA GHCN-Daily readings from the US and Canada. Each week from November 15 to March 15, we asked whether snow depth would reach at least 1 inch (25 mm) on the date exactly seven days later.</p><p>We trained on five winters from 2019–20 through 2023–24 and held out 2024–25. The 2,500 stations were chosen using the training winters only. 2,376 of them had a scored forecast in 2024–25. All four TabPFN-4 configurations used the same rows and cutoffs, with three seeds each: Original TabPFN-Rel, TabPFN-Rel with past outcomes, Add recent local weather data, and Add data from nearby weather stations.</p><p>The stations, neighbors, periods, label, dates and the bar for success were written in a <a href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window/blob/main/experiments/fresh_snow/PREREGISTRATION.md">pre-registered plan</a> before any model was scored on 2024–25. The main planned comparison tested whether adding data from nearby weather stations improved forecasts that already used recent local weather data.</p></details>
+<details id="try"><summary>Enable the feature and rerun the experiment</summary><p>The feature is off by default. The fork adds about 150 columns with this preset. It supports whole days and the two link patterns above.</p><pre><code><span class="c"># one line to switch it on (hosted TabPFN-4)</span>
+model = TabPFNRel(model="client-windows")
 
-<span class="c"># or set the knobs on any config</span>
+<span class="c"># or set the options on any configuration</span>
 {"window_days": [7, 30], "window_last_k": 3,
  "window_aggs": ["mean", "max", "sum"],
- "window_linked": True, "with_history_features": True}</code></pre>
-</section>
-
-<section class="panel" id="test">
-  <h2><span class="kick">The test</span>Will there be an inch of snow on the ground in 7 days?</h2>
-  <div class="flow">
-    <div class="step"><span class="num">1</span><b>Three linked tables</b><span>NOAA GHCN-Daily for the US and Canada: stations, 5.7M daily readings, and each station's 5 nearest stations within 100 km.</span></div>
-    <div class="step"><span class="num">2</span><b>One question per station per week</b><span>Will there be at least 1 inch (25 mm) on the ground exactly 7 days after the issue date? 15 Nov to 15 Mar.</span></div>
-    <div class="step"><span class="num">3</span><b>Four rungs, same rows</b><span>Stock, + past labels, + own windows, + neighbour windows. Identical rows and cutoffs, 3 seeds each, hosted TabPFN-4.</span></div>
-    <div class="step"><span class="num">4</span><b>Scored on a winter it never saw</b><span>Fit on 2019–20 to 2023–24, scored on every weekly forecast of 2024–25.</span></div>
-  </div>
-  <p><b>Written down first.</b> The stations, neighbours, windows, label, dates and the bar for calling the neighbour step a success were committed in a <a href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window/blob/main/experiments/fresh_snow/PREREGISTRATION.md">pre-registration</a> before any model was scored on 2024–25. Confidence intervals are 95% paired bootstraps over stations.</p>
-</section>
-
-<section class="panel" id="results">
-  <h2><span class="kick">Results</span>Each rung beats the one before it</h2>
-  <p>Average forecast error on all 40,439 forecasts (Brier score: 0 is perfect, lower is better). Grey bars are simple references with no model at all.</p>
-  <div class="bars" role="img" aria-label="Average forecast error (Brier score, lower is better) on 40,439 forecasts for winter 2024-25">
-<div class="brow ref" title="Persistence: snow now, snow in 7 days: 0.159"><span class="bl">Persistence: snow now, snow in 7 days</span><span class="btrack"><span class="bfill" style="width:93.5%"></span><span class="bv">0.159</span></span></div>
-<div class="brow rung" title="Stock TabPFN-Rel: 0.137"><span class="bl">Stock TabPFN-Rel</span><span class="btrack"><span class="bfill" style="width:80.6%"></span><span class="bv">0.137</span></span></div>
-<div class="brow ref" title="Station climatology: 0.121"><span class="bl">Station climatology</span><span class="btrack"><span class="bfill" style="width:71.2%"></span><span class="bv">0.121</span></span></div>
-<div class="brow rung" title="Stock + past labels (best existing): 0.117"><span class="bl">Stock + past labels (best existing)</span><span class="btrack"><span class="bfill" style="width:68.8%"></span><span class="bv">0.117</span></span></div>
-<div class="brow rung" title="+ own windows: 0.104"><span class="bl">+ own windows</span><span class="btrack"><span class="bfill" style="width:61.2%"></span><span class="bv">0.104</span></span></div>
-<div class="brow best" title="+ neighbour windows (Fresh Snow): 0.102"><span class="bl">+ neighbour windows (Fresh Snow)</span><span class="btrack"><span class="bfill" style="width:60.0%"></span><span class="bv">0.102</span></span></div>
-</div>
-  <p class="muted">Persistence and climatology are the bars any forecast has to clear. Stock TabPFN-Rel loses to climatology; with windows it beats every reference.</p>
-
-  <h3>How big are the gains?</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Comparison</th><th class="num">Less error</th><th class="num">95% CI</th></tr></thead>
-    <tbody>
-      <tr class="hl"><td>Windows vs the best existing setting (stock + past labels)</td><td class="num">12.8%</td><td class="num">11.7% to 13.9%</td></tr>
-      <tr><td>Own windows vs stock + past labels</td><td class="num">11.3%</td><td class="num">10.4% to 12.4%</td></tr>
-      <tr><td>Neighbour windows vs own windows (the pre-registered test)</td><td class="num">1.6%</td><td class="num">1.3% to 1.9%</td></tr>
-      <tr><td>Neighbour windows vs own windows, when a neighbour got ≥ 2 in of new snow and the station none (1,270 forecasts)</td><td class="num">9.5%</td><td class="num"></td></tr>
-      <tr><td>Windows vs plain stock</td><td class="num">25.6%</td><td class="num">23.7% to 27.7%</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="two">
-    <div class="card"><h3>The strict rule, unchanged</h3>
-      <p class="muted">The main run cuts each row off at its own forecast date. RelArena freezes the database at one test date instead, so we also ran that, on three dates chosen in advance. Neighbour windows won each time.</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Frozen at</th><th class="num">Own windows</th><th class="num">+ neighbours</th></tr></thead>
-        <tbody><tr><td>14 Dec 2024</td><td class="num">0.101</td><td class="num">0.095</td></tr><tr><td>11 Jan 2025</td><td class="num">0.111</td><td class="num">0.109</td></tr><tr><td>8 Feb 2025</td><td class="num">0.184</td><td class="num">0.172</td></tr></tbody>
-      </table></div></div>
-    <div class="card"><h3>Not just a TabPFN effect</h3>
-      <p class="muted">LightGBM trained on the same feature tables shows the same order with smaller steps, so the gain comes from the features the windows add.</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>LightGBM</th><th class="num">Brier</th></tr></thead>
-        <tbody><tr><td>Stock + past labels</td><td class="num">0.119</td></tr><tr><td>+ own windows</td><td class="num">0.112</td></tr><tr><td>+ neighbour windows</td><td class="num">0.111</td></tr></tbody>
-      </table></div></div>
-  </div>
-</section>
-
-<section class="panel" id="eaton">
-  <h2><span class="kick">One forecast</span>Eaton Rapids, Michigan: the storm next door</h2>
-  <p>Issued Friday 10 January 2025, for Friday 17 January.</p>
-  <ul class="story">
-    <li><b>The station</b>Bare ground all week, highs around 24°F, 0.2 in of new snow on 9 Jan.</li>
-    <li><b>Lansing airport, 29 km</b>2.5 in of new snow on 10 Jan.</li>
-    <li><b>Battle Creek, 53 km</b>4.3 in new, 5 in on the ground.</li>
-    <li><b>The windows passed on</b>Neighbours averaged 1.9 in of new snow in the past week, up to 5 in on the ground.</li>
-    <li class="out"><b>What happened</b>3.2 in fell on 11 Jan. 4 in on the ground on 17 Jan.</li>
-  </ul>
-  <p style="margin-top:18px">Chance of at least 1 inch on the ground on 17 January:</p>
-  <div class="bars" role="img" aria-label="Chance of at least 1 inch on the ground at Eaton Rapids on 17 Jan 2025">
-<div class="brow rung" title="Stock TabPFN-Rel: 19%"><span class="bl">Stock TabPFN-Rel</span><span class="btrack"><span class="bfill" style="width:19.0%"></span><span class="bv">19%</span></span></div>
-<div class="brow rung" title="+ own windows: 37%"><span class="bl">+ own windows</span><span class="btrack"><span class="bfill" style="width:37.0%"></span><span class="bv">37%</span></span></div>
-<div class="brow best" title="+ neighbour windows: 41%"><span class="bl">+ neighbour windows</span><span class="btrack"><span class="bfill" style="width:41.0%"></span><span class="bv">41%</span></span></div>
-</div>
-  <p class="muted">Picked as typical, not best: it is the median of 22 similar cases where the station was bare, a neighbour had 4 to 12 in of new snow, and snow followed.</p>
-</section>
-
-<section class="panel" id="misses">
-  <h2><span class="kick">Where it fell short</span>What we'd tell you before you switch it on</h2>
-  <div class="honest"><h3>The pre-registered storm example went the wrong way</h3>
-    <p>Our rule picked the test row with the biggest neighbour snowfall at a station with none. It was in Wyoming: a neighbour logged 30 inches in one day, and the neighbour windows <i>lowered</i> the forecast from 52% to 46% before snow arrived. That 30-inch reading looks like a data error, but we show it anyway because we said we would.</p></div>
-  <div class="honest"><h3>Neighbours add little on an ordinary day</h3>
-    <p>Most of the gain comes from a station's own recent readings (11.3%). Neighbour windows clear the pre-registered bar, but only by 1.6% overall. They matter when the storm is next door.</p></div>
-  <div class="honest"><h3>No help when the station has gone quiet</h3>
-    <p>On the 300 forecasts where the station itself sent no report in the last 7 days, neither window step helped measurably. Both intervals straddle zero; for neighbour windows it runs from 4% worse to 2% better. That is exactly where neighbour readings should have filled in, and they didn't.</p></div>
-  <div class="honest"><h3>It costs more</h3>
-    <p>The default adds about 150 columns, and a hosted fit on about 207k training rows cost about 33% more credits (154k for stock, 205k with neighbour windows). <code>window_columns</code>, <code>window_aggs</code> and <code>window_last_k</code> trim it. Windows roll by whole days only; fixed calendar ranges and longer link chains are not covered, and the evidence is one classification task on one dataset.</p></div>
-</section>
-
-<section class="panel" id="try">
-  <h2><span class="kick">Try it</span>Install, switch it on, rerun the snow study</h2>
-<pre><code>pip install "tabpfn-rel[api] @ git+https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window"
-
-<span class="c"># rerun the experiment (needs TABPFN_ACCESS_TOKEN)</span>
+ "window_linked": True, "with_history_features": True}</code></pre><p>From a local clone of the study repository, install the fork and run the study. The download is about 700 MB. The full comparison needs <code>TABPFN_ACCESS_TOKEN</code> and roughly 2.1 million credits.</p><pre><code>pip install "tabpfn-rel[api] @ git+https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window"
 cd experiments/fresh_snow
-python src/download.py && python src/build_tables.py --last-winter 2024 \
-    --select-last-winter 2023 --n-targets 2500 --out data/tables_full
-python src/run_ladder.py && python src/run_strict.py && python src/evaluate.py</code></pre>
-  <p class="muted">The download is about 700 MB. The LightGBM checks (<code>smoke_dfs.py</code>, <code>gate.py</code>, <code>check_windows.py</code>) cost no credits; the full ladder costs about 2.1M.</p>
-  <div class="links">
-    <a class="btn" href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window">The code</a>
-    <a class="btn ghost" href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window/tree/main/experiments/fresh_snow">The experiment</a>
-    <a class="btn ghost" href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window/blob/main/experiments/fresh_snow/PREREGISTRATION.md">The pre-registration</a>
-  </div>
-</section>
-
-<footer>An entry for the Advent of TabPFN, TabPFN-Rel door. Built on a fork of <a href="https://github.com/PriorLabs/tabpfn-rel">PriorLabs/tabpfn-rel</a> v0.0.7 (Apache-2.0). Weather data: NOAA GHCN-Daily, public domain. Fonts: Libre Caslon Text and Pinyon Script (SIL Open Font License).</footer>
-</div>
+python src/download.py
+python src/build_tables.py --last-winter 2024 --select-last-winter 2023 --n-targets 2500 --out data/tables_full
+python src/run_ladder.py
+python src/run_strict.py
+python src/evaluate.py</code></pre><p class="note">The LightGBM checks (<code>smoke_dfs.py</code>, <code>gate.py</code>, <code>check_windows.py</code>) cost no credits. See the <a href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window/tree/main/experiments/fresh_snow">experiment folder</a> for details.</p></details></section></main>
+<footer><a href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window">Source code</a><a href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window/tree/main/experiments/fresh_snow">The experiment</a><a href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window/blob/main/experiments/fresh_snow/PREREGISTRATION.md">Pre-registered plan</a><p>An entry for the Advent of TabPFN, TabPFN-Rel door · We Build Databases. Built on a fork of <a href="https://github.com/PriorLabs/tabpfn-rel">PriorLabs/tabpfn-rel</a> v0.0.7 (Apache-2.0). Weather data from NOAA GHCN-Daily, public domain.</p></footer>
+<script>
+const q=x=>document.querySelector(x),all=x=>[...document.querySelectorAll(x)];
+const sections=['forecast','winter','method'];
+// Older links pointed at sections of the previous single-page layout; map them to the new tab and open the matching detail.
+const legacy={eaton:'forecast',wyoming:'forecast',results:'winter',misses:'winter',checks:'winter',problem:'method',fix:'method',test:'method',try:'method'};
+function show(scroll){const h=location.hash.slice(1);const id=sections.includes(h)?h:(legacy[h]||'forecast');
+all('main section').forEach(el=>el.hidden=el.id!==id);
+all('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const d=h&&document.getElementById(h==='problem'?'fix':h);if(d&&d.tagName==='DETAILS'){d.open=true;if(scroll)d.scrollIntoView();}
+else if(scroll)q('nav').scrollIntoView();}
+onhashchange=()=>show(true);show(!!location.hash);
+all('#options button').forEach(b=>b.onclick=()=>{all('#options button').forEach(x=>x.setAttribute('aria-pressed',x===b));q('output').textContent=b.querySelector('b').textContent;q('#why').textContent=b.dataset.why});
+q('#reveal').onclick=function(){const o=q('#outcome');o.hidden=!o.hidden;this.setAttribute('aria-expanded',!o.hidden);this.textContent=o.hidden?'See what happened':'Hide outcome'};
+all('[data-days]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.days);all('[data-days]').forEach(x=>x.setAttribute('aria-pressed',x===b));all('#days i').forEach((x,i)=>x.classList.toggle('included',i>=30-n&&i<30));q('#range').textContent=n===7?'Jan 4–10 · 7 days of readings':'Dec 12–Jan 10 · 30 days of readings'});
+</script>
 </body>
 </html>

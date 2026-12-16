@@ -40,7 +40,7 @@ cutoffs for every rung. CIs are 95% paired bootstraps over stations.
 
 | Comparison | Gain | 95% CI |
 |---|---|---|
-| Windows vs the best existing setting (R4 vs R2) | **12.8%** | 11.6% to 13.8% |
+| Windows vs the best existing setting (R4 vs R2) | **12.8%** | 11.7% to 13.9% |
 | Own windows vs R2 | 11.3% | 10.4% to 12.4% |
 | Linked vs own windows (pre-registered primary) | 1.6% | 1.3% to 1.9% |
 | Windows vs plain stock | 25.6% | 23.7% to 27.7% |
@@ -53,9 +53,14 @@ windows.
 
 **Example.** Eaton Rapids, Michigan, forecast issued 10 Jan 2025 for 17 Jan. The
 station was bare; neighbours had 2.5 to 4.3 in of new snow. Stock said 19%, own
-windows 37%, linked windows 40%. There were 4 in on the ground on 17 Jan.
+windows 37%, linked windows 41%. There were 4 in on the ground on 17 Jan.
 
 Result files: [`results/`](results/) (`results.json` holds every number above).
+
+The linked-window rung (R4) was refit after review fixes to `windows.py`
+(a neighbour with no recent readings now counts as zero, and duplicate links
+count once). The numbers above come from the fixed code. The three strict-check
+dates used the earlier version.
 
 ## Reproduce
 

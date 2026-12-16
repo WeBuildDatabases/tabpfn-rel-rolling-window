@@ -100,7 +100,7 @@ footer a{color:var(--gold)}
   <h1>TabPFN-Rel forgets last week. We gave it a memory.</h1>
   <p class="lede">TabPFN-Rel summarises a linked table over <b>all of its history</b>, so a storm yesterday counts no more than one from three winters ago, and it never sees the readings of a station's neighbours. We added opt-in <b>rolling time windows</b>: the last 7 and 30 days of each entity's own rows, and of its linked entities' rows. On a pre-registered 7-day snow forecast, error fell by <b>about 13%</b> against the best existing setting.</p>
   <div class="stats">
-    <div class="stat"><span class="n">12.8%</span><span class="t">less forecast error than stock with its past-label option on (95% CI 11.6–13.8%)</span></div>
+    <div class="stat"><span class="n">12.8%</span><span class="t">less forecast error than stock with its past-label option on (95% CI 11.7–13.9%)</span></div>
     <div class="stat"><span class="n">25.6%</span><span class="t">less error than plain stock TabPFN-Rel</span></div>
     <div class="stat"><span class="n">9.5%</span><span class="t">extra gain from neighbour windows when the storm hit next door, not here</span></div>
     <div class="stat"><span class="n">40,439</span><span class="t">forecasts scored on the whole 2024–25 winter, 2,500 stations</span></div>
@@ -168,7 +168,7 @@ model = TabPFNRel(model="client-windows")   <span class="c"># hosted TabPFN-4</s
   <div class="tbl-wrap"><table>
     <thead><tr><th>Comparison</th><th class="num">Less error</th><th class="num">95% CI</th></tr></thead>
     <tbody>
-      <tr class="hl"><td>Windows vs the best existing setting (stock + past labels)</td><td class="num">12.8%</td><td class="num">11.6% to 13.8%</td></tr>
+      <tr class="hl"><td>Windows vs the best existing setting (stock + past labels)</td><td class="num">12.8%</td><td class="num">11.7% to 13.9%</td></tr>
       <tr><td>Own windows vs stock + past labels</td><td class="num">11.3%</td><td class="num">10.4% to 12.4%</td></tr>
       <tr><td>Neighbour windows vs own windows (the pre-registered test)</td><td class="num">1.6%</td><td class="num">1.3% to 1.9%</td></tr>
       <tr><td>Neighbour windows vs own windows, when a neighbour got ≥ 2 in of new snow and the station none (1,270 forecasts)</td><td class="num">9.5%</td><td class="num"></td></tr>
@@ -206,7 +206,7 @@ model = TabPFNRel(model="client-windows")   <span class="c"># hosted TabPFN-4</s
   <div class="bars" role="img" aria-label="Chance of at least 1 inch on the ground at Eaton Rapids on 17 Jan 2025">
 <div class="brow rung" title="Stock TabPFN-Rel: 19%"><span class="bl">Stock TabPFN-Rel</span><span class="btrack"><span class="bfill" style="width:19.0%"></span><span class="bv">19%</span></span></div>
 <div class="brow rung" title="+ own windows: 37%"><span class="bl">+ own windows</span><span class="btrack"><span class="bfill" style="width:37.0%"></span><span class="bv">37%</span></span></div>
-<div class="brow best" title="+ neighbour windows: 40%"><span class="bl">+ neighbour windows</span><span class="btrack"><span class="bfill" style="width:40.0%"></span><span class="bv">40%</span></span></div>
+<div class="brow best" title="+ neighbour windows: 41%"><span class="bl">+ neighbour windows</span><span class="btrack"><span class="bfill" style="width:41.0%"></span><span class="bv">41%</span></span></div>
 </div>
   <p class="muted">Picked as typical, not best: it is the median of 22 similar cases where the station was bare, a neighbour had 4 to 12 in of new snow, and snow followed.</p>
 </section>

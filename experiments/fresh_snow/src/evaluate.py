@@ -97,7 +97,7 @@ res = {"rows": int(len(y)), "stations": int(keys.station.nunique()), "anchors": 
                       "brier_seed_avg_pred": brier(tab[r]), "auc": float(roc_auc_score(y, tab[r]))} for r in RUNGS},
        "lightgbm": {r: {"brier": brier(lgbm[r]), "auc": float(roc_auc_score(y, lgbm[r]))} for r in RUNGS},
        "comparisons": {}}
-pairs = [("R3_own", "R4_nbr"), ("R2_lags", "R3_own"), ("R1_stock", "R2_lags"), ("R1_stock", "R4_nbr")]
+pairs = [("R3_own", "R4_nbr"), ("R2_lags", "R3_own"), ("R1_stock", "R2_lags"), ("R1_stock", "R4_nbr"), ("R2_lags", "R4_nbr")]
 for fam, P in [("tabpfn", tab), ("lightgbm", lgbm)]:
     for a, b in pairs:
         for sname, m in slices.items():

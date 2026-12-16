@@ -19,8 +19,9 @@ not reached at all.
     `other` may be the entity table itself; then the first-declared key is read as
     the entity's side, so only "my linked entities' events" is built). The own-shape
     summaries are computed
-    for every linked row's events, then combined across the linked rows with
-    `mean` and `max`, plus how many linked rows had any events in the window.
+    for every distinct linked entity (one with no events in the window counts as
+    zero rows), then combined across them with `mean` and `max`, plus how many
+    linked entities had any events in the window.
 
 Every summary reads only event rows dated strictly before the anchor's cutoff (and
 link rows dated before it, when the link table has a time column), matching
@@ -42,6 +43,7 @@ from relbench.base import Database, EntityTask, Table
 _ROW = "__win_row__"
 _CUT = "__win_cutoff__"
 _ENT = "__win_entity__"
+_ORD = "__win_ord__"
 _AGGS = ("mean", "max", "sum")
 
 
@@ -54,8 +56,13 @@ class OwnPath:
 
     @property
     def label(self) -> str:
-        """The column-name prefix for this path."""
+        """The short column-name prefix for this path."""
         return f"{self.events}"
+
+    @property
+    def full_label(self) -> str:
+        """A prefix that names every key, used when short prefixes collide."""
+        return f"{self.events}.{self.fkey}"
 
 
 @dataclass(frozen=True)
@@ -75,8 +82,23 @@ class LinkedPath:
 
     @property
     def label(self) -> str:
-        """The column-name prefix for this path."""
+        """The short column-name prefix for this path."""
         return f"{self.link}.{self.dst}>{self.events}"
+
+    @property
+    def full_label(self) -> str:
+        """A prefix that names every key, used when short prefixes collide."""
+        return f"{self.link}.{self.src}>{self.dst}>{self.events}.{self.fkey}"
+
+
+def path_labels(paths: list[OwnPath | LinkedPath]) -> list[str]:
+    """Column prefixes for `paths`: the short label, or the full one when shared.
+
+    Two paths share a short label when, for example, an event table has two foreign
+    keys to the entity table (a buyer and a seller), so those paths name every key.
+    """
+    short = [p.label for p in paths]
+    return [p.full_label if short.count(p.label) > 1 else p.label for p in paths]
 
 
 @dataclass
@@ -231,14 +253,15 @@ class WindowFeaturizer:
         if not self.cfg.linked:
             linked = []
         lookback = max(self.cfg.days)
+        labels = path_labels([*own, *linked])
         con = duckdb.connect()
         try:
             con.register("anchors", anchors)
             parts: list[pd.DataFrame] = []
-            for p in own:
-                parts.append(self._own(con, db, p, lookback))
-            for p in linked:
-                parts.append(self._linked(con, db, p, lookback, len(anchors)))
+            for p, label in zip(own, labels):
+                parts.append(self._own(con, db, p, label, lookback))
+            for p, label in zip(linked, labels[len(own) :]):
+                parts.append(self._linked(con, db, p, label, lookback, len(anchors)))
         finally:
             con.close()
         out = pd.DataFrame(index=pd.RangeIndex(len(anchors)))
@@ -253,7 +276,9 @@ class WindowFeaturizer:
         keep = None if self.cfg.columns is None else self.cfg.columns.get(name, [])
         cols = _numeric_columns(t, keep)
         view = f"ev_{sorted(db.table_dict).index(name)}"
-        con.register(view, t.df)
+        # `_ORD` (the row's position in the table) breaks timestamp ties in
+        # last-k, so equal-time rows always fill the same slots.
+        con.register(view, t.df.assign(**{_ORD: np.arange(len(t.df))}))
         return view, cols
 
     def _ranked(
@@ -263,28 +288,38 @@ class WindowFeaturizer:
         fkey: str,
         key_expr: str,
         lookback: int,
-        extra_from: str,
+        source: str,
     ) -> str:
-        """Event rows inside the lookback, ranked newest-first per anchor and key."""
+        """Event rows inside the lookback, ranked newest-first per anchor and key.
+
+        `source` provides `a.{_ROW}` and `a.{_CUT}`: the anchors, or one row per
+        anchor and linked entity.
+        """
         tc = _q(t.time_col)
         return f"""
         SELECT a.{_ROW}, a.{_CUT}, {key_expr} AS __key, ev.*,
                row_number() OVER (
-                 PARTITION BY a.{_ROW}, {key_expr} ORDER BY ev.{tc} DESC
+                 PARTITION BY a.{_ROW}, {key_expr}
+                 ORDER BY ev.{tc} DESC, ev.{_ORD} DESC
                ) AS __rk
-        FROM anchors a {extra_from}
+        FROM {source} a
         JOIN {view} ev ON ev.{_q(fkey)} = {key_expr}
           AND ev.{tc} < a.{_CUT} AND ev.{tc} >= a.{_CUT} - INTERVAL {lookback} DAY
         """
 
     def _own(
-        self, con: duckdb.DuckDBPyConnection, db: Database, p: OwnPath, lookback: int
+        self,
+        con: duckdb.DuckDBPyConnection,
+        db: Database,
+        p: OwnPath,
+        label: str,
+        lookback: int,
     ) -> pd.DataFrame:
         view, cols = self._events(con, db, p.events)
         t = db.table_dict[p.events]
-        prefix = f"win[{p.label}]."
+        prefix = f"win[{label}]."
         sel = ",\n".join(_summary_sql(self.cfg, cols, t.time_col, prefix))
-        ranked = self._ranked(view, t, p.fkey, f"a.{_ENT}", lookback, "")
+        ranked = self._ranked(view, t, p.fkey, f"a.{_ENT}", lookback, "anchors")
         sql = f"""
         WITH e AS ({ranked})
         SELECT a.{_ROW}, {sel}
@@ -298,6 +333,7 @@ class WindowFeaturizer:
         con: duckdb.DuckDBPyConnection,
         db: Database,
         p: LinkedPath,
+        label: str,
         lookback: int,
         n_rows: int,
     ) -> pd.DataFrame:
@@ -311,31 +347,26 @@ class WindowFeaturizer:
             if link.time_col is not None
             else ""
         )
+        # One row per anchor and distinct linked entity, so a link listed twice
+        # is not counted twice, and a linked entity with no recent events still
+        # counts (as zero rows) in the combined summaries.
+        con.sql(f"""
+        CREATE OR REPLACE TEMP TABLE lk AS
+        SELECT DISTINCT a.{_ROW}, a.{_CUT}, l.{_q(p.dst)} AS __key
+        FROM anchors a JOIN {lview} l ON l.{_q(p.src)} = a.{_ENT}{link_time}
+        WHERE l.{_q(p.dst)} IS NOT NULL
+        """)
         inner = "__nb."
         sel = ",\n".join(_summary_sql(self.cfg, cols, t.time_col, inner))
-        ranked = self._ranked(
-            view,
-            t,
-            p.fkey,
-            f"l.{_q(p.dst)}",
-            lookback,
-            f"JOIN {lview} l ON l.{_q(p.src)} = a.{_ENT}{link_time}",
-        )
+        ranked = self._ranked(view, t, p.fkey, "a.__key", lookback, "lk")
         per_linked = con.sql(f"""
         WITH e AS ({ranked})
-        SELECT e.{_ROW}, e.__key, {sel}
-        FROM e JOIN anchors a ON a.{_ROW} = e.{_ROW}
-        GROUP BY e.{_ROW}, e.__key, a.{_CUT}
+        SELECT a.{_ROW}, a.__key, {sel}
+        FROM lk a LEFT JOIN e ON e.{_ROW} = a.{_ROW} AND e.__key = a.__key
+        GROUP BY a.{_ROW}, a.__key, a.{_CUT}
         """).df()
-        n_links = (
-            con.sql(f"""
-        SELECT a.{_ROW}, count(*) AS n FROM anchors a
-        JOIN {lview} l ON l.{_q(p.src)} = a.{_ENT}{link_time} GROUP BY 1
-        """)
-            .df()
-            .set_index(_ROW)["n"]
-        )
-        prefix = f"win[{p.label}]."
+        n_links = per_linked.groupby(_ROW).size()
+        prefix = f"win[{label}]."
         stats = [c for c in per_linked.columns if c.startswith(inner)]
         g = per_linked.groupby(_ROW)
         out = pd.concat(

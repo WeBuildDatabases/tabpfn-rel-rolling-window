@@ -171,3 +171,88 @@ def test__transform__keeps_the_fit_schema() -> None:
     )
     assert list(test.columns) == list(train.columns)
     assert np.isnan(test.loc[0, "win[obs].depth_max_7d"])
+
+
+# -- schema edge cases -------------------------------------------------------
+
+
+def test__two_keys_to_the_entity__get_distinct_column_names() -> None:
+    # `trades` points at `stations` twice (buyer and seller): each key gets its
+    # own path, and the shared short label is replaced by the full one.
+    db = _db()
+    trades = pd.DataFrame(
+        {
+            "buyer": [0, 0, 1],
+            "seller": [1, 2, 0],
+            "date": pd.to_datetime(["2024-01-01", "2024-01-02", "2024-01-02"]),
+            "qty": [1.0, 2.0, 4.0],
+        }
+    )
+    db.table_dict["trades"] = Table(
+        trades, {"buyer": "stations", "seller": "stations"}, None, "date"
+    )
+    cfg = WindowConfig.from_config({"window_days": [30], "window_last_k": 1})
+    out = WindowFeaturizer(cfg).fit(
+        pd.DataFrame({"f0": [0.0]}), db, _task(), _table([(0, "2024-01-05")])
+    )
+    row = out.iloc[0]
+    assert row["win[trades.buyer].qty_sum_30d"] == 1.0 + 2.0
+    assert row["win[trades.seller].qty_sum_30d"] == 4.0
+    # Unambiguous paths keep their short names.
+    assert "win[obs].depth_max_30d" in out.columns
+
+
+def test__duplicate_link_rows__count_each_neighbour_once() -> None:
+    db = _db()
+    links = db.table_dict["links"].df
+    db.table_dict["links"].df = pd.concat([links, links.iloc[[0]]], ignore_index=True)
+    cfg = WindowConfig.from_config({"window_days": [30], "window_last_k": 1})
+    out = WindowFeaturizer(cfg).fit(
+        pd.DataFrame({"f0": [0.0]}), db, _task(), _table([(0, "2024-01-04")])
+    )
+    row = out.iloc[0]
+    p = "win[links.nb>obs]."
+    assert row[p + "n_linked"] == 2
+    assert row[p + "count_30d_max_linked"] == 3
+    assert row[p + "depth_sum_30d_mean_linked"] == pytest.approx((33 + 63) / 2)
+
+
+def test__inactive_neighbour__counts_as_zero_rows() -> None:
+    # Station 2 stops reporting after day 1, so before 2024-01-10 it has no
+    # reading in a 3-day window while station 1 has three.
+    db = _db()
+    obs = db.table_dict["obs"].df
+    db.table_dict["obs"].df = obs[
+        (obs.sid != 2) | (obs.date < DAY + pd.Timedelta(2, "D"))
+    ]
+    cfg = WindowConfig.from_config({"window_days": [3]})
+    out = WindowFeaturizer(cfg).fit(
+        pd.DataFrame({"f0": [0.0, 0.0]}),
+        db,
+        _task(),
+        _table([(0, "2024-01-10"), (1, "2024-01-30")]),
+    )
+    p = "win[links.nb>obs]."
+    assert out.loc[0, p + "n_linked"] == 2
+    assert out.loc[0, p + "n_linked_active_3d"] == 1
+    assert out.loc[0, p + "count_3d_mean_linked"] == pytest.approx(3 / 2)
+    # Station 1's only neighbour (0) has nothing in the window: zero, not missing.
+    assert out.loc[1, p + "n_linked_active_3d"] == 0
+    assert out.loc[1, p + "count_3d_mean_linked"] == 0
+
+
+def test__last_k__breaks_timestamp_ties_by_table_order() -> None:
+    db = _db()
+    obs = db.table_dict["obs"].df
+    extra = pd.DataFrame(
+        {"sid": [0], "date": [DAY + pd.Timedelta(3, "D")], "depth": [99.0]}
+    )
+    db.table_dict["obs"].df = pd.concat([obs, extra], ignore_index=True)
+    cfg = WindowConfig.from_config({"window_days": [30], "window_last_k": 2})
+    for _ in range(3):
+        out = WindowFeaturizer(cfg).fit(
+            pd.DataFrame({"f0": [0.0]}), db, _task(), _table([(0, "2024-01-05")])
+        )
+        # Day 3 has depth 3 and, later in the table, 99: the later row is newest.
+        assert out.loc[0, "win[obs].depth_last1"] == 99
+        assert out.loc[0, "win[obs].depth_last2"] == 3

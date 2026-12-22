@@ -14,6 +14,8 @@
 > about 13% against stock with past labels on. See
 > [Rolling time windows](#rolling-time-windows-this-fork) and
 > [`experiments/fresh_snow`](experiments/fresh_snow/).
+> The feature is offered upstream as
+> [PriorLabs/tabpfn-rel#27](https://github.com/PriorLabs/tabpfn-rel/pull/27) (open, awaiting review).
 
 TabPFN-Rel applies TabPFN to prediction tasks over relational databases. It follows
 relationships between tables, builds features with Deep Feature Synthesis, and
@@ -194,6 +196,17 @@ preds = model.predict(PredictiveQuery(entities="all", at_timestamp="test_timesta
 | `window_aggs` | `["mean", "max", "sum"]` | Summaries per window |
 | `window_linked` | `True` | Also summarise linked entities' events |
 | `window_columns` | `None` | Optional `{table: [columns]}` to limit width |
+
+### Offered upstream
+
+Rolling windows are a familiar feature-engineering idea. They are new to TabPFN-Rel,
+whose DFS features summarise each linked table over all history and do not reach the
+events of linked entities. The step is generic: it works on any schema with dated
+event tables and link tables, not only weather data.
+
+It was offered to Prior Labs as [PR 27](https://github.com/PriorLabs/tabpfn-rel/pull/27) on 15 Dec 2026, as one commit with
+14 tests. The four automated-review findings are fixed, with a test for each. The PR is
+open and awaiting maintainer review; it has not been merged.
 
 Changes from upstream: `src/tabpfn_rel/windows.py` and `tests/test_windows.py`
 are new; `features.py`, `model.py`, `estimator.py` and `tests/test_package.py`

@@ -108,6 +108,7 @@ page = (page.replace("__CASES__", json.dumps(CASES, ensure_ascii=False, separato
         .replace("__GWIN__", f"{g_win[0]:.1f}")
         .replace("__GWINCI__", f"{g_win[1]:.1f}–{g_win[2]:.1f}")
         .replace("__S1__", f"{G[1]['storm'][0]:.0f}")
+        .replace("__S1CI__", f"{G[1]['storm'][1]:.0f}–{G[1]['storm'][2]:.0f}")
         .replace("__G1__", f"{G[1]['all'][0]:.1f}")
         .replace("__G7__", f"{G[7]['all'][0]:.1f}")
         .replace("__NBR7__", f"{g_nbr7[0]:.1f}")

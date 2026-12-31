@@ -45,7 +45,7 @@ outcome_in = {1: 3, 2: 3, 3: 3, 5: 5, 7: 4}
 dates = {1: "Saturday, Jan 11", 2: "Sunday, Jan 12", 3: "Monday, Jan 13", 5: "Wednesday, Jan 15", 7: "Friday, Jan 17"}
 labels = {1: "Tomorrow", 2: "2 days", 3: "3 days", 5: "5 days", 7: "A week"}
 captions = {
-    1: "Battle Creek’s 4 inches fell today. Tomorrow it reaches Eaton Rapids, and the neighbours already know.",
+    1: "Battle Creek’s 4 inches fell today. Tomorrow the storm reaches Eaton Rapids, and the neighbours already know.",
     2: "Two days out, the neighbours’ snow still says a lot.",
     3: "Three days out, the signal is fading.",
     5: "By day five, today’s storm is mostly history.",
@@ -59,15 +59,16 @@ for h in (1, 2, 3, 5, 7):
     own = float(np.load(R / f"horizon/lgbm_h{h}_R3.npy")[j])
     nbr = float(np.load(R / f"horizon/lgbm_h{h}_R4.npy")[j])
     g, lo, hi = lg[h]["gain_pct"], lg[h]["ci"][0], lg[h]["ci"][1]
+    tp = None
     if h in tph:
-        src = "TabPFN-Rel"
-        own, nbr = tph[h]["er_own"], tph[h]["er_nbr"]
-        g, lo, hi = tph[h]["gain_pct"], tph[h]["ci"][0], tph[h]["ci"][1]
+        tp = (tph[h]["er_own"], tph[h]["er_nbr"], tph[h]["gain_pct"])
     elif h == 7:
-        src = "TabPFN-Rel"
-        own = float(np.mean([np.load(R / f"ladder/pred_R3_own_s{s}.npy")[ER_ROW] for s in (0, 1, 2)]))
-        nbr = float(np.mean([np.load(R / f"ladder/pred_R4_nbr_s{s}.npy")[ER_ROW] for s in (0, 1, 2)]))
-        g, lo, hi = g_nbr7
+        tp = (float(np.mean([np.load(R / f"ladder/pred_R3_own_s{s}.npy")[ER_ROW] for s in (0, 1, 2)])),
+              float(np.mean([np.load(R / f"ladder/pred_R4_nbr_s{s}.npy")[ER_ROW] for s in (0, 1, 2)])),
+              g_nbr7[0])
+    if tp:
+        src += (f". TabPFN-Rel at this horizon: {round(tp[0]*100)}% on its own, {round(tp[1]*100)}% with neighbours, "
+                f"{tp[2]:.1f}% less error overall")
     H[h] = dict(label=labels[h], date=dates[h], own=round(own * 100), nbr=round(nbr * 100),
                 gain=round(g, 1), lo=round(lo, 1), hi=round(hi, 1), src=src,
                 out=outcome_in[h], cap=captions[h])
@@ -123,7 +124,7 @@ page = (page.replace("__H__", json.dumps(H))
         .replace("__HANDLINE__", hand_line)
         .replace("__GWIN__", f"{g_win[0]:.1f}")
         .replace("__GWINCI__", f"{g_win[1]:.1f}–{g_win[2]:.1f}")
-        .replace("__G1__", f"{H[1]['gain']:.1f}")
+        .replace("__G1__", f"{(tph[1]['gain_pct'] if 1 in tph else H[1]['gain']):.1f}")
         .replace("__G1SRC__", "TabPFN-Rel" if 1 in tph else "LightGBM check")
         .replace("__NBR7__", f"{g_nbr7[0]:.1f}")
         .replace("__HERO__", HERO)

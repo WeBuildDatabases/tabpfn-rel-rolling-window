@@ -64,26 +64,29 @@ dates used the earlier version.
 
 ## How long does a neighbor's news last?
 
-Added after the pre-registered study, so treat it as exploratory. Same rows,
-same window features, label moved to 1, 2, 3, 5 and 7 days ahead. LightGBM,
-3 seeds; CIs resample whole stations.
+Added after the pre-registered study, so treat it as exploratory. Same rows and
+window features; the label moves to 1, 3 and 7 days ahead. TabPFN-Rel on hosted
+TabPFN-4 (3 seeds; 3 days is one seed). CIs resample whole stations. "Storm next
+door" means the station was bare on the issue date and a linked neighbor got
+2 inches (51 mm) or more of new snow that day (about 430 forecasts).
 
-| Forecast for | Own windows | + Neighbors | Hand-built (53 features) | Neighbors' gain (95% CI) |
-|---|---|---|---|---|
-| Tomorrow | 0.0344 | 0.0318 | 0.0346 | 7.5% (5.8 to 9.1) |
-| 2 days | 0.0503 | 0.0485 | 0.0513 | 3.7% (2.9 to 4.6) |
-| 3 days | 0.0668 | 0.0644 | 0.0674 | 3.5% (2.9 to 4.1) |
-| 5 days | 0.0913 | 0.0903 | 0.0907 | 1.1% (0.8 to 1.4) |
-| A week | 0.1134 | 0.1118 | 0.1134 | 1.4% (1.2 to 1.6) |
+| Forecast for | Gain from neighbors, all forecasts | After a storm next door |
+|---|---|---|
+| Tomorrow | 7.9% (6.7 to 9.2) | 30% (20 to 41) |
+| 3 days | 1.5% (0.9 to 2.1) | 11% (5 to 17) |
+| A week | 1.6% (1.3 to 1.9) | 5% (3 to 7) |
 
-The neighbors' signal is strongest tomorrow and fades in about three days.
-The hand-built baseline (own and neighbor summaries, distance-weighted
-neighbor snow, past labels, plus stock DFS) did worse than the generic
-windows with neighbors at every horizon. Eaton Rapids on 10 Jan, asked about
-the next day: own windows 7%, with neighbors 63%; it had 3 in on 11 Jan.
+The neighbors' news is worth most tomorrow and fades within three days. A
+LightGBM check on the same features (1, 2, 3, 5 and 7 days) shows the same
+shape: 7.5%, 3.7%, 3.5%, 1.1%, 1.4%. A hand-built baseline (53 analyst-style
+features plus stock DFS) did worse than the generic windows at every horizon.
 
-Scripts: `src/horizon_lgbm.py`, `src/hand_baseline.py`. Results:
-`results/horizon/`.
+Eaton Rapids on 10 Jan 2025, asked about the next day: TabPFN-Rel gave 21% on
+its own history and 68% with the neighbors. It had 3 in on 11 Jan.
+
+Scripts: `src/horizon_lgbm.py`, `src/hand_baseline.py`, `src/build_cases.py`,
+`src/tabpfn_horizon.py`. Results: `results/horizon/`. The extra TabPFN runs
+(1 and 3 days) cost about 1.49M credits.
 
 ## Live test: Christmas 2026
 

@@ -1,0 +1,1991 @@
+{
+ "n_storm": 440,
+ "n_scored": 403,
+ "cases": [
+  {
+   "station": "USC00202437",
+   "anchor": "2025-01-11",
+   "name": "Eaton Rapids",
+   "state": "MI",
+   "issued": "Friday, January 10, 2025",
+   "issued_short": "Fri, Jan 10",
+   "nb": [
+    {
+     "name": "Lansing",
+     "mi": 15,
+     "dx": 9.624459240114467,
+     "dy": 21.896643999999984,
+     "snow": 0.0
+    },
+    {
+     "name": "Lansing airport",
+     "mi": 18,
+     "dx": 4.30762242204569,
+     "dy": 28.720560000000297,
+     "snow": 2.5
+    },
+    {
+     "name": "Haslett",
+     "mi": 22,
+     "dx": 20.438642768222472,
+     "dy": 28.041508000000693,
+     "snow": 0.0
+    },
+    {
+     "name": "Laingsburg",
+     "mi": 25,
+     "dx": 19.076613583346035,
+     "dy": 35.86730400000025,
+     "snow": 0.0
+    },
+    {
+     "name": "Battle Creek",
+     "mi": 33,
+     "dx": -50.14072499261734,
+     "dy": -16.731395999999368,
+     "snow": 4.3
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 7,
+     "nbr": 63,
+     "out": 3.0,
+     "yes": true,
+     "date": "Sat, Jan 11"
+    },
+    "2": {
+     "own": 10,
+     "nbr": 60,
+     "out": 3.0,
+     "yes": true,
+     "date": "Sun, Jan 12"
+    },
+    "3": {
+     "own": 17,
+     "nbr": 43,
+     "out": 3.0,
+     "yes": true,
+     "date": "Mon, Jan 13"
+    },
+    "5": {
+     "own": 36,
+     "nbr": 43,
+     "out": 5.0,
+     "yes": true,
+     "date": "Wed, Jan 15"
+    },
+    "7": {
+     "own": 14,
+     "nbr": 14,
+     "out": 4.0,
+     "yes": true,
+     "date": "Fri, Jan 17"
+    }
+   },
+   "er": true
+  },
+  {
+   "station": "USC00351574",
+   "anchor": "2024-11-16",
+   "name": "Chiloquin",
+   "state": "OR",
+   "issued": "Friday, November 15, 2024",
+   "issued_short": "Fri, Nov 15",
+   "nb": [
+    {
+     "name": "Sun Pass",
+     "mi": 6,
+     "dx": 1.276166641075557,
+     "dy": 9.584652000000204,
+     "snow": null
+    },
+    {
+     "name": "Sevenmile Marsh",
+     "mi": 7,
+     "dx": -11.81272198534679,
+     "dy": -0.43414799999938364,
+     "snow": null
+    },
+    {
+     "name": "Annie Springs",
+     "mi": 14,
+     "dx": -14.266888602801126,
+     "dy": 18.490252000000012,
+     "snow": null
+    },
+    {
+     "name": "Crater Lake Nps Hq",
+     "mi": 15,
+     "dx": -11.313708106464137,
+     "dy": 21.58494799999992,
+     "snow": 3.0
+    },
+    {
+     "name": "Cold Springs Camp",
+     "mi": 15,
+     "dx": -15.08494414195296,
+     "dy": -19.358547999999573,
+     "snow": null
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 6,
+     "nbr": 14,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Nov 16"
+    },
+    "2": {
+     "own": 12,
+     "nbr": 28,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Nov 17"
+    },
+    "3": {
+     "own": 13,
+     "nbr": 31,
+     "out": 1.0,
+     "yes": true,
+     "date": "Mon, Nov 18"
+    },
+    "5": {
+     "own": 13,
+     "nbr": 14,
+     "out": 3.0,
+     "yes": true,
+     "date": "Wed, Nov 20"
+    },
+    "7": {
+     "own": 9,
+     "nbr": 14,
+     "out": 4.0,
+     "yes": true,
+     "date": "Fri, Nov 22"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00110803",
+   "anchor": "2024-11-23",
+   "name": "Bourbonnais",
+   "state": "IL",
+   "issued": "Friday, November 22, 2024",
+   "issued_short": "Fri, Nov 22",
+   "nb": [
+    {
+     "name": "Kankakee",
+     "mi": 4,
+     "dx": 4.1643525915362245,
+     "dy": -4.541856000000489,
+     "snow": 2.8
+    },
+    {
+     "name": "Herscher",
+     "mi": 10,
+     "dx": -8.588453533852654,
+     "dy": -13.491984000000194,
+     "snow": null
+    },
+    {
+     "name": "Peotone",
+     "mi": 13,
+     "dx": 12.241688402886162,
+     "dy": 17.599691999999717,
+     "snow": 3.1
+    },
+    {
+     "name": "St Anne",
+     "mi": 16,
+     "dx": 18.509164737833544,
+     "dy": -17.065356000000172,
+     "snow": 1.5
+    },
+    {
+     "name": "Bult Field-Monee",
+     "mi": 19,
+     "dx": 21.416670470757214,
+     "dy": 22.4421119999999,
+     "snow": 1.9
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 3,
+     "nbr": 17,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Nov 23"
+    },
+    "2": {
+     "own": 4,
+     "nbr": 9,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Nov 24"
+    },
+    "3": {
+     "own": 6,
+     "nbr": 13,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Nov 25"
+    },
+    "5": {
+     "own": 8,
+     "nbr": 6,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Nov 27"
+    },
+    "7": {
+     "own": 6,
+     "nbr": 4,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Nov 29"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00402806",
+   "anchor": "2024-11-23",
+   "name": "Elizabethton",
+   "state": "TN",
+   "issued": "Friday, November 22, 2024",
+   "issued_short": "Fri, Nov 22",
+   "nb": [
+    {
+     "name": "Bristol Airport",
+     "mi": 12,
+     "dx": -13.4749811228695,
+     "dy": 14.004055999999792,
+     "snow": 0.2
+    },
+    {
+     "name": "Roan Mountain",
+     "mi": 16,
+     "dx": 13.743942821928778,
+     "dy": -21.150800000000537,
+     "snow": 4.0
+    },
+    {
+     "name": "Erwin",
+     "mi": 18,
+     "dx": -15.91356719434089,
+     "dy": -23.566444000000047,
+     "snow": null
+    },
+    {
+     "name": "Kingsport",
+     "mi": 19,
+     "dx": -25.004472622544014,
+     "dy": 18.42345999999938,
+     "snow": 0.0
+    },
+    {
+     "name": "Flat Springs",
+     "mi": 20,
+     "dx": 30.034056394951133,
+     "dy": -11.287848000000585,
+     "snow": 4.1
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 0,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Nov 23"
+    },
+    "2": {
+     "own": 1,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Nov 24"
+    },
+    "3": {
+     "own": 2,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Nov 25"
+    },
+    "5": {
+     "own": 3,
+     "nbr": 1,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Nov 27"
+    },
+    "7": {
+     "own": 2,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Nov 29"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00114890",
+   "anchor": "2024-11-23",
+   "name": "Lansing",
+   "state": "IL",
+   "issued": "Friday, November 22, 2024",
+   "issued_short": "Fri, Nov 22",
+   "nb": [
+    {
+     "name": "Dyer",
+     "mi": 3,
+     "dx": 1.4080978556890302,
+     "dy": -3.951859999999886,
+     "snow": 3.5
+    },
+    {
+     "name": "St. John",
+     "mi": 7,
+     "dx": 5.124143084310877,
+     "dy": -10.675588000000035,
+     "snow": 0.0
+    },
+    {
+     "name": "Park Forest Water",
+     "mi": 8,
+     "dx": -11.473081344869515,
+     "dy": -5.321096000000254,
+     "snow": 2.9
+    },
+    {
+     "name": "Oak Forest",
+     "mi": 12,
+     "dx": -17.413754546678902,
+     "dy": 8.15975599999957,
+     "snow": 3.5
+    },
+    {
+     "name": "Crown Pt",
+     "mi": 12,
+     "dx": 15.605723572216565,
+     "dy": -11.499356000000487,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 9,
+     "nbr": 31,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Nov 23"
+    },
+    "2": {
+     "own": 7,
+     "nbr": 10,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Nov 24"
+    },
+    "3": {
+     "own": 7,
+     "nbr": 12,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Nov 25"
+    },
+    "5": {
+     "own": 7,
+     "nbr": 5,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Nov 27"
+    },
+    "7": {
+     "own": 5,
+     "nbr": 4,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Nov 29"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "CAN01168520",
+   "anchor": "2024-12-07",
+   "name": "Vavenby",
+   "state": "BC",
+   "issued": "Friday, December 6, 2024",
+   "issued_short": "Fri, Dec 6",
+   "nb": [
+    {
+     "name": "Blue River",
+     "mi": 44,
+     "dx": 33.77492381099582,
+     "dy": 61.548828000000114,
+     "snow": null
+    },
+    {
+     "name": "Blue River Airport",
+     "mi": 44,
+     "dx": 33.802596833372654,
+     "dy": 61.548828000000114,
+     "snow": 1.6
+    },
+    {
+     "name": "Mica Dam",
+     "mi": 61,
+     "dx": 82.52095272789059,
+     "dy": 53.09964000000043,
+     "snow": 14.2
+    },
+    {
+     "name": "100 Mile House",
+     "mi": 62,
+     "dx": -99.53986148967965,
+     "dy": 11.721995999999969,
+     "snow": null
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 38,
+     "nbr": 45,
+     "out": 1.2,
+     "yes": true,
+     "date": "Sat, Dec 7"
+    },
+    "2": {
+     "own": 30,
+     "nbr": 50,
+     "out": 1.2,
+     "yes": true,
+     "date": "Sun, Dec 8"
+    },
+    "3": {
+     "own": 40,
+     "nbr": 48,
+     "out": 0.8,
+     "yes": false,
+     "date": "Mon, Dec 9"
+    },
+    "5": {
+     "own": 25,
+     "nbr": 31,
+     "out": 0.8,
+     "yes": false,
+     "date": "Wed, Dec 11"
+    },
+    "7": {
+     "own": 31,
+     "nbr": 29,
+     "out": 0.8,
+     "yes": false,
+     "date": "Fri, Dec 13"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00336196",
+   "anchor": "2024-12-07",
+   "name": "Oberlin",
+   "state": "OH",
+   "issued": "Friday, December 6, 2024",
+   "issued_short": "Fri, Dec 6",
+   "nb": [
+    {
+     "name": "Elyria",
+     "mi": 9,
+     "dx": 9.988524018470146,
+     "dy": 10.686720000000404,
+     "snow": 1.7
+    },
+    {
+     "name": "Westlake",
+     "mi": 19,
+     "dx": 23.925610295498352,
+     "dy": 18.66836400000039,
+     "snow": null
+    },
+    {
+     "name": "Cleveland",
+     "mi": 21,
+     "dx": 29.999034447432035,
+     "dy": 14.805560000000296,
+     "snow": 0.0
+    },
+    {
+     "name": "Strongsville",
+     "mi": 21,
+     "dx": 33.75518795186502,
+     "dy": 1.9814960000001276,
+     "snow": 2.5
+    },
+    {
+     "name": "Brunswick",
+     "mi": 21,
+     "dx": 33.9057687159628,
+     "dy": -3.395259999999601,
+     "snow": 3.8
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 3,
+     "nbr": 38,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Dec 7"
+    },
+    "2": {
+     "own": 4,
+     "nbr": 28,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Dec 8"
+    },
+    "3": {
+     "own": 4,
+     "nbr": 23,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Dec 9"
+    },
+    "5": {
+     "own": 5,
+     "nbr": 10,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Dec 11"
+    },
+    "7": {
+     "own": 5,
+     "nbr": 7,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Dec 13"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1CTNL0021",
+   "anchor": "2024-12-07",
+   "name": "Griswold",
+   "state": "CT",
+   "issued": "Friday, December 6, 2024",
+   "issued_short": "Fri, Dec 6",
+   "nb": [
+    {
+     "name": "Norwich",
+     "mi": 8,
+     "dx": -12.143772166733589,
+     "dy": -2.6605480000005226,
+     "snow": 0.2
+    },
+    {
+     "name": "Norwich Public Utility Plt",
+     "mi": 9,
+     "dx": -11.186586560718686,
+     "dy": -9.139372000000451,
+     "snow": 0.0
+    },
+    {
+     "name": "Moosup",
+     "mi": 10,
+     "dx": 7.008263306640391,
+     "dy": 13.692359999999727,
+     "snow": 3.0
+    },
+    {
+     "name": "Hampton",
+     "mi": 13,
+     "dx": -10.17113748303499,
+     "dy": 17.66648399999956,
+     "snow": 0.0
+    },
+    {
+     "name": "Richmond",
+     "mi": 15,
+     "dx": 24.229280861794834,
+     "dy": -5.699584000000163,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 6,
+     "nbr": 15,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Dec 7"
+    },
+    "2": {
+     "own": 3,
+     "nbr": 8,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Dec 8"
+    },
+    "3": {
+     "own": 4,
+     "nbr": 7,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Dec 9"
+    },
+    "5": {
+     "own": 4,
+     "nbr": 6,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Dec 11"
+    },
+    "7": {
+     "own": 5,
+     "nbr": 6,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Dec 13"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "CA1ON000232",
+   "anchor": "2024-12-14",
+   "name": "Milford",
+   "state": "ON",
+   "issued": "Friday, December 13, 2024",
+   "issued_short": "Fri, Dec 13",
+   "nb": [
+    {
+     "name": "Belleville",
+     "mi": 21,
+     "dx": -24.345983678615994,
+     "dy": 24.000591999999433,
+     "snow": 0.0
+    },
+    {
+     "name": "Centreville",
+     "mi": 34,
+     "dx": 14.686151497933297,
+     "dy": 52.142287999999496,
+     "snow": 0.0
+    },
+    {
+     "name": "Hartington Ihd",
+     "mi": 39,
+     "dx": 32.121948172608626,
+     "dy": 54.89189199999981,
+     "snow": 0.0
+    },
+    {
+     "name": "Oswego",
+     "mi": 43,
+     "dx": 44.419195114654684,
+     "dy": -53.99019999999993,
+     "snow": 6.2
+    },
+    {
+     "name": "Minetto",
+     "mi": 48,
+     "dx": 49.0126256868793,
+     "dy": -59.812236000000205,
+     "snow": 5.7
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 1,
+     "nbr": 39,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Dec 14"
+    },
+    "2": {
+     "own": 3,
+     "nbr": 30,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Dec 15"
+    },
+    "3": {
+     "own": 9,
+     "nbr": 28,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Dec 16"
+    },
+    "5": {
+     "own": 11,
+     "nbr": 13,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Dec 18"
+    },
+    "7": {
+     "own": 7,
+     "nbr": 10,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Dec 20"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1MAPL0015",
+   "anchor": "2024-12-21",
+   "name": "Abington",
+   "state": "MA",
+   "issued": "Friday, December 20, 2024",
+   "issued_short": "Fri, Dec 20",
+   "nb": [
+    {
+     "name": "Brockton",
+     "mi": 7,
+     "dx": -4.622915225159693,
+     "dy": -9.662576000000419,
+     "snow": 1.2
+    },
+    {
+     "name": "Hingham",
+     "mi": 7,
+     "dx": 3.2690614806493863,
+     "dy": 10.308231999999704,
+     "snow": 0.2
+    },
+    {
+     "name": "Blue Hill Coop",
+     "mi": 10,
+     "dx": -13.33215730113112,
+     "dy": 8.671827999999959,
+     "snow": 0.0
+    },
+    {
+     "name": "Blue Hill Lcd",
+     "mi": 10,
+     "dx": -13.33215730113112,
+     "dy": 8.671827999999959,
+     "snow": 9.4
+    },
+    {
+     "name": "Bridgewater",
+     "mi": 12,
+     "dx": -0.42101549371981895,
+     "dy": -20.082128000000655,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 2,
+     "nbr": 16,
+     "out": 1.0,
+     "yes": true,
+     "date": "Sat, Dec 21"
+    },
+    "2": {
+     "own": 3,
+     "nbr": 13,
+     "out": 1.0,
+     "yes": true,
+     "date": "Sun, Dec 22"
+    },
+    "3": {
+     "own": 4,
+     "nbr": 17,
+     "out": 1.0,
+     "yes": true,
+     "date": "Mon, Dec 23"
+    },
+    "5": {
+     "own": 5,
+     "nbr": 10,
+     "out": 1.5,
+     "yes": true,
+     "date": "Wed, Dec 25"
+    },
+    "7": {
+     "own": 5,
+     "nbr": 6,
+     "out": 1.0,
+     "yes": true,
+     "date": "Fri, Dec 27"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1PALB0017",
+   "anchor": "2024-12-21",
+   "name": "Lebanon",
+   "state": "PA",
+   "issued": "Friday, December 20, 2024",
+   "issued_short": "Fri, Dec 20",
+   "nb": [
+    {
+     "name": "Lebanon",
+     "mi": 1,
+     "dx": -1.7057443825700354,
+     "dy": 0.8349000000000316,
+     "snow": 2.5
+    },
+    {
+     "name": "Middletown airport",
+     "mi": 20,
+     "dx": -28.08113513395238,
+     "dy": -14.872352000000141,
+     "snow": 1.0
+    },
+    {
+     "name": "Lancaster",
+     "mi": 21,
+     "dx": 14.206050230956937,
+     "dy": -31.1362040000006,
+     "snow": 1.8
+    },
+    {
+     "name": "Blue Marsh Lake",
+     "mi": 22,
+     "dx": 35.1417287971273,
+     "dy": 5.632791999999528,
+     "snow": 0.0
+    },
+    {
+     "name": "Harrisburg",
+     "mi": 23,
+     "dx": -36.406186075749886,
+     "dy": -5.343360000000202,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 1,
+     "nbr": 18,
+     "out": 2.5,
+     "yes": true,
+     "date": "Sat, Dec 21"
+    },
+    "2": {
+     "own": 2,
+     "nbr": 10,
+     "out": 1.5,
+     "yes": true,
+     "date": "Sun, Dec 22"
+    },
+    "3": {
+     "own": 4,
+     "nbr": 10,
+     "out": 0.5,
+     "yes": false,
+     "date": "Mon, Dec 23"
+    },
+    "5": {
+     "own": 5,
+     "nbr": 10,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Dec 25"
+    },
+    "7": {
+     "own": 5,
+     "nbr": 6,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Dec 27"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1MIWS0011",
+   "anchor": "2024-12-21",
+   "name": "Ann Arbor",
+   "state": "MI",
+   "issued": "Friday, December 20, 2024",
+   "issued_short": "Fri, Dec 20",
+   "nb": [
+    {
+     "name": "Ann Arbor Se",
+     "mi": 5,
+     "dx": 6.440371950147971,
+     "dy": -4.619779999999911,
+     "snow": 0.8
+    },
+    {
+     "name": "Ann Arbor",
+     "mi": 5,
+     "dx": -8.06281859231945,
+     "dy": -2.148476000000134,
+     "snow": 0.5
+    },
+    {
+     "name": "Ann Arbor U Of Mich",
+     "mi": 6,
+     "dx": 8.861688258770704,
+     "dy": 1.6586679999996936,
+     "snow": 2.0
+    },
+    {
+     "name": "Whitmore Lake",
+     "mi": 11,
+     "dx": -0.9553492918378035,
+     "dy": 16.96516800000001,
+     "snow": 1.5
+    },
+    {
+     "name": "Saline",
+     "mi": 11,
+     "dx": -3.2448932843453,
+     "dy": -17.477240000000396,
+     "snow": 1.8
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 8,
+     "nbr": 30,
+     "out": 0.5,
+     "yes": false,
+     "date": "Sat, Dec 21"
+    },
+    "2": {
+     "own": 10,
+     "nbr": 30,
+     "out": 0.5,
+     "yes": false,
+     "date": "Sun, Dec 22"
+    },
+    "3": {
+     "own": 11,
+     "nbr": 21,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Dec 23"
+    },
+    "5": {
+     "own": 10,
+     "nbr": 12,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Dec 25"
+    },
+    "7": {
+     "own": 11,
+     "nbr": 10,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Dec 27"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00265371",
+   "anchor": "2024-12-28",
+   "name": "Moorman Rch",
+   "state": "NV",
+   "issued": "Friday, December 27, 2024",
+   "issued_short": "Fri, Dec 27",
+   "nb": [
+    {
+     "name": "Corduroy Flat",
+     "mi": 25,
+     "dx": -7.720822440245819,
+     "dy": -39.73010800000034,
+     "snow": null
+    },
+    {
+     "name": "Ward Mountain",
+     "mi": 25,
+     "dx": 31.873138791781326,
+     "dy": -25.25850800000006,
+     "snow": null
+    },
+    {
+     "name": "Ely Airport",
+     "mi": 26,
+     "dx": 41.62530359088657,
+     "dy": -6.857312000000628,
+     "snow": 2.6
+    },
+    {
+     "name": "White River Nv",
+     "mi": 28,
+     "dx": -4.2778692896342845,
+     "dy": -45.296108000000025,
+     "snow": null
+    },
+    {
+     "name": "Defiance Mines",
+     "mi": 30,
+     "dx": 37.03756851769679,
+     "dy": -29.711307999999963,
+     "snow": null
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 13,
+     "nbr": 36,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Dec 28"
+    },
+    "2": {
+     "own": 14,
+     "nbr": 36,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Dec 29"
+    },
+    "3": {
+     "own": 18,
+     "nbr": 29,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Dec 30"
+    },
+    "5": {
+     "own": 16,
+     "nbr": 19,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Jan 1"
+    },
+    "7": {
+     "own": 13,
+     "nbr": 14,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Jan 3"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1ILWL0131",
+   "anchor": "2025-01-11",
+   "name": "Homer Glen",
+   "state": "IL",
+   "issued": "Friday, January 10, 2025",
+   "issued_short": "Fri, Jan 10",
+   "nb": [
+    {
+     "name": "New Lenox",
+     "mi": 6,
+     "dx": 1.1153362300938177,
+     "dy": -9.918612000000216,
+     "snow": 0.4
+    },
+    {
+     "name": "Little Red School House",
+     "mi": 8,
+     "dx": 4.644459823826175,
+     "dy": 11.187659999999632,
+     "snow": 1.0
+    },
+    {
+     "name": "Romeoville",
+     "mi": 8,
+     "dx": -12.676545361448543,
+     "dy": -0.4675440000004923,
+     "snow": 2.4
+    },
+    {
+     "name": "Burr Ridge",
+     "mi": 9,
+     "dx": -1.3234213476497818,
+     "dy": 13.748019999999993,
+     "snow": 0.7
+    },
+    {
+     "name": "Oak Forest",
+     "mi": 9,
+     "dx": 15.148596558002044,
+     "dy": 0.7903719999993444,
+     "snow": 0.1
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 10,
+     "nbr": 64,
+     "out": 2.7,
+     "yes": true,
+     "date": "Sat, Jan 11"
+    },
+    "2": {
+     "own": 15,
+     "nbr": 51,
+     "out": 2.0,
+     "yes": true,
+     "date": "Sun, Jan 12"
+    },
+    "3": {
+     "own": 18,
+     "nbr": 35,
+     "out": 3.0,
+     "yes": true,
+     "date": "Mon, Jan 13"
+    },
+    "5": {
+     "own": 33,
+     "nbr": 44,
+     "out": 4.0,
+     "yes": true,
+     "date": "Wed, Jan 15"
+    },
+    "7": {
+     "own": 14,
+     "nbr": 13,
+     "out": 2.0,
+     "yes": true,
+     "date": "Fri, Jan 17"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1INHT0001",
+   "anchor": "2025-01-11",
+   "name": "Huntington",
+   "state": "IN",
+   "issued": "Friday, January 10, 2025",
+   "issued_short": "Fri, Jan 10",
+   "nb": [
+    {
+     "name": "Huntington",
+     "mi": 2,
+     "dx": -1.3718150482051037,
+     "dy": -3.239411999999964,
+     "snow": 0.0
+    },
+    {
+     "name": "Ossian",
+     "mi": 14,
+     "dx": 22.53816379811739,
+     "dy": -1.2801799999997847,
+     "snow": 0.0
+    },
+    {
+     "name": "Ft Wayne Airport",
+     "mi": 16,
+     "dx": 23.245111430320748,
+     "dy": 9.718235999999893,
+     "snow": 2.2
+    },
+    {
+     "name": "North Manchester",
+     "mi": 17,
+     "dx": -24.60851043528505,
+     "dy": 12.067088000000352,
+     "snow": 3.0
+    },
+    {
+     "name": "Columbia City",
+     "mi": 18,
+     "dx": -0.5975390700765341,
+     "dy": 28.954332000000147,
+     "snow": 3.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 4,
+     "nbr": 80,
+     "out": 3.0,
+     "yes": true,
+     "date": "Sat, Jan 11"
+    },
+    "2": {
+     "own": 7,
+     "nbr": 58,
+     "out": 1.5,
+     "yes": true,
+     "date": "Sun, Jan 12"
+    },
+    "3": {
+     "own": 9,
+     "nbr": 40,
+     "out": 1.5,
+     "yes": true,
+     "date": "Mon, Jan 13"
+    },
+    "5": {
+     "own": 29,
+     "nbr": 40,
+     "out": 2.5,
+     "yes": true,
+     "date": "Wed, Jan 15"
+    },
+    "7": {
+     "own": 9,
+     "nbr": 11,
+     "out": 1.5,
+     "yes": true,
+     "date": "Fri, Jan 17"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1ILDP0132",
+   "anchor": "2025-01-11",
+   "name": "Wheaton",
+   "state": "IL",
+   "issued": "Friday, January 10, 2025",
+   "issued_short": "Fri, Jan 10",
+   "nb": [
+    {
+     "name": "Glen Ellyn",
+     "mi": 4,
+     "dx": 2.337299650432475,
+     "dy": -5.888828000000117,
+     "snow": 1.4
+    },
+    {
+     "name": "Lisle",
+     "mi": 5,
+     "dx": 1.1189200454193255,
+     "dy": -7.458440000000018,
+     "snow": 0.7
+    },
+    {
+     "name": "Elk Grove Village",
+     "mi": 8,
+     "dx": 2.7848676685999694,
+     "dy": 12.857459999999696,
+     "snow": 0.4
+    },
+    {
+     "name": "Chicago airport",
+     "mi": 10,
+     "dx": 12.813706594214715,
+     "dy": 8.961259999999285,
+     "snow": 2.2
+    },
+    {
+     "name": "St. Charles",
+     "mi": 11,
+     "dx": -17.629206937838564,
+     "dy": 4.486195999999431,
+     "snow": 0.5
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 10,
+     "nbr": 57,
+     "out": 2.0,
+     "yes": true,
+     "date": "Sat, Jan 11"
+    },
+    "2": {
+     "own": 14,
+     "nbr": 47,
+     "out": 1.5,
+     "yes": true,
+     "date": "Sun, Jan 12"
+    },
+    "3": {
+     "own": 16,
+     "nbr": 34,
+     "out": 1.5,
+     "yes": true,
+     "date": "Mon, Jan 13"
+    },
+    "5": {
+     "own": 30,
+     "nbr": 39,
+     "out": 1.0,
+     "yes": true,
+     "date": "Wed, Jan 15"
+    },
+    "7": {
+     "own": 11,
+     "nbr": 11,
+     "out": 1.0,
+     "yes": true,
+     "date": "Fri, Jan 17"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1ORCK0001",
+   "anchor": "2025-02-01",
+   "name": "Paulina",
+   "state": "OR",
+   "issued": "Friday, January 31, 2025",
+   "issued_short": "Fri, Jan 31",
+   "nb": [
+    {
+     "name": "Snow Mountain",
+     "mi": 19,
+     "dx": 24.61316678738409,
+     "dy": -19.080247999999827,
+     "snow": null
+    },
+    {
+     "name": "Derr.",
+     "mi": 23,
+     "dx": -6.552856092745896,
+     "dy": 36.57975200000017,
+     "snow": null
+    },
+    {
+     "name": "Ochoco Meadows",
+     "mi": 32,
+     "dx": -38.51800776467336,
+     "dy": 34.35335199999982,
+     "snow": null
+    },
+    {
+     "name": "Starr Ridge",
+     "mi": 42,
+     "dx": 66.16786396089148,
+     "dy": 15.428951999999635,
+     "snow": null
+    },
+    {
+     "name": "Squaw Butte-Northern Great Bas",
+     "mi": 44,
+     "dx": 10.140944367918564,
+     "dy": -70.6325400000003,
+     "snow": 2.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 3,
+     "nbr": 20,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Feb 1"
+    },
+    "2": {
+     "own": 7,
+     "nbr": 19,
+     "out": 1.0,
+     "yes": true,
+     "date": "Sun, Feb 2"
+    },
+    "3": {
+     "own": 6,
+     "nbr": 18,
+     "out": 0.5,
+     "yes": false,
+     "date": "Mon, Feb 3"
+    },
+    "5": {
+     "own": 7,
+     "nbr": 14,
+     "out": 7.5,
+     "yes": true,
+     "date": "Wed, Feb 5"
+    },
+    "7": {
+     "own": 7,
+     "nbr": 9,
+     "out": 8.0,
+     "yes": true,
+     "date": "Fri, Feb 7"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00051528",
+   "anchor": "2025-02-01",
+   "name": "Cheesman",
+   "state": "CO",
+   "issued": "Friday, January 31, 2025",
+   "issued_short": "Fri, Jan 31",
+   "nb": [
+    {
+     "name": "Florissant",
+     "mi": 15,
+     "dx": -1.285004120416125,
+     "dy": -24.245496000000443,
+     "snow": null
+    },
+    {
+     "name": "Strontia Springs Dam",
+     "mi": 17,
+     "dx": 13.557224679829272,
+     "dy": 23.811347999999477,
+     "snow": 0.0
+    },
+    {
+     "name": "Divide",
+     "mi": 18,
+     "dx": 5.3901179547666205,
+     "dy": -28.887540000000303,
+     "snow": 6.4
+    },
+    {
+     "name": "Roxborough Sp",
+     "mi": 18,
+     "dx": 18.01593025201194,
+     "dy": 23.343803999999775,
+     "snow": 0.0
+    },
+    {
+     "name": "Conifer",
+     "mi": 19,
+     "dx": -6.1576707515251305,
+     "dy": 30.46828399999978,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 11,
+     "nbr": 19,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Feb 1"
+    },
+    "2": {
+     "own": 13,
+     "nbr": 25,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Feb 2"
+    },
+    "3": {
+     "own": 12,
+     "nbr": 23,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Feb 3"
+    },
+    "5": {
+     "own": 12,
+     "nbr": 15,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Feb 5"
+    },
+    "7": {
+     "own": 14,
+     "nbr": 13,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Feb 7"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USW00003160",
+   "anchor": "2025-02-15",
+   "name": "Desert Rock Airport",
+   "state": "NV",
+   "issued": "Friday, February 14, 2025",
+   "issued_short": "Fri, Feb 14",
+   "nb": [
+    {
+     "name": "Bristlecone Trail",
+     "mi": 28,
+     "dx": 29.287544194913174,
+     "dy": -33.46279200000032,
+     "snow": null
+    },
+    {
+     "name": "Lee Canyon",
+     "mi": 29,
+     "dx": 31.07445964304665,
+     "dy": -34.5759920000001,
+     "snow": null
+    },
+    {
+     "name": "Mt Charleston Fire Stn",
+     "mi": 33,
+     "dx": 34.13008505935664,
+     "dy": -40.20878400000041,
+     "snow": 6.3
+    },
+    {
+     "name": "Rainbow Canyon",
+     "mi": 34,
+     "dx": 35.541748263382246,
+     "dy": -41.25519200000035,
+     "snow": null
+    },
+    {
+     "name": "Death Valley Np",
+     "mi": 48,
+     "dx": -74.99684135817672,
+     "dy": -17.59969200000051,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 0,
+     "nbr": 1,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Feb 15"
+    },
+    "2": {
+     "own": 1,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Feb 16"
+    },
+    "3": {
+     "own": 2,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Feb 17"
+    },
+    "5": {
+     "own": 2,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Feb 19"
+    },
+    "7": {
+     "own": 2,
+     "nbr": 3,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Feb 21"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "US1ORBN0085",
+   "anchor": "2025-02-15",
+   "name": "Corvallis",
+   "state": "OR",
+   "issued": "Friday, February 14, 2025",
+   "issued_short": "Fri, Feb 14",
+   "nb": [
+    {
+     "name": "Corvallis",
+     "mi": 1,
+     "dx": 0.19838658142150925,
+     "dy": 1.5362159999995835,
+     "snow": 0.0
+    },
+    {
+     "name": "Corvallis State Univ",
+     "mi": 8,
+     "dx": 5.689727155174614,
+     "dy": 11.310111999999743,
+     "snow": 0.0
+    },
+    {
+     "name": "Albany",
+     "mi": 10,
+     "dx": 14.069576354426426,
+     "dy": 7.747872000000135,
+     "snow": null
+    },
+    {
+     "name": "Albany",
+     "mi": 10,
+     "dx": 13.998157185114502,
+     "dy": 8.727487999999434,
+     "snow": 0.0
+    },
+    {
+     "name": "Monmouth",
+     "mi": 16,
+     "dx": 2.3171552710055736,
+     "dy": 25.21397999999937,
+     "snow": 2.5
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 2,
+     "nbr": 11,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Feb 15"
+    },
+    "2": {
+     "own": 3,
+     "nbr": 5,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Feb 16"
+    },
+    "3": {
+     "own": 3,
+     "nbr": 6,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Feb 17"
+    },
+    "5": {
+     "own": 4,
+     "nbr": 7,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Feb 19"
+    },
+    "7": {
+     "own": 4,
+     "nbr": 8,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Feb 21"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00450482",
+   "anchor": "2025-02-15",
+   "name": "Battle Ground",
+   "state": "WA",
+   "issued": "Friday, February 14, 2025",
+   "issued_short": "Fri, Feb 14",
+   "nb": [
+    {
+     "name": "Vancouver",
+     "mi": 9,
+     "dx": -9.53515333426758,
+     "dy": -10.48634400000008,
+     "snow": 0.0
+    },
+    {
+     "name": "Portland Airport",
+     "mi": 13,
+     "dx": -6.258414973469197,
+     "dy": -19.581188000000637,
+     "snow": 1.7
+    },
+    {
+     "name": "Merwin Dam",
+     "mi": 13,
+     "dx": -2.63226138462298,
+     "dy": 20.404955999999505,
+     "snow": 2.0
+    },
+    {
+     "name": "Portland",
+     "mi": 15,
+     "dx": -0.7531839360137323,
+     "dy": -23.477388000000257,
+     "snow": 1.7
+    },
+    {
+     "name": "Troutdale",
+     "mi": 17,
+     "dx": 10.8706959836929,
+     "dy": -24.312288000000287,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 1,
+     "nbr": 4,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Feb 15"
+    },
+    "2": {
+     "own": 2,
+     "nbr": 3,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Feb 16"
+    },
+    "3": {
+     "own": 4,
+     "nbr": 4,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Feb 17"
+    },
+    "5": {
+     "own": 6,
+     "nbr": 7,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Feb 19"
+    },
+    "7": {
+     "own": 7,
+     "nbr": 6,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Feb 21"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00258915",
+   "anchor": "2025-03-08",
+   "name": "Wakefield",
+   "state": "NE",
+   "issued": "Friday, March 7, 2025",
+   "issued_short": "Fri, Mar 7",
+   "nb": [
+    {
+     "name": "Concord",
+     "mi": 7,
+     "dx": -7.245348927779735,
+     "dy": 9.206164000000296,
+     "snow": 1.0
+    },
+    {
+     "name": "Stanton",
+     "mi": 23,
+     "dx": -22.59231529298747,
+     "dy": -28.976595999999304,
+     "snow": 1.4
+    },
+    {
+     "name": "Newcastle",
+     "mi": 24,
+     "dx": 1.877204040379731,
+     "dy": 39.140112000000535,
+     "snow": 2.0
+    },
+    {
+     "name": "Sioux City Airport",
+     "mi": 27,
+     "dx": 42.88752564182624,
+     "dy": 10.018800000000379,
+     "snow": 0.0
+    },
+    {
+     "name": "Sioux City Ang",
+     "mi": 28,
+     "dx": 43.10982612029258,
+     "dy": 10.475212000000502,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 6,
+     "nbr": 38,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Mar 8"
+    },
+    "2": {
+     "own": 7,
+     "nbr": 39,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Mar 9"
+    },
+    "3": {
+     "own": 10,
+     "nbr": 21,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Mar 10"
+    },
+    "5": {
+     "own": 7,
+     "nbr": 10,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Mar 12"
+    },
+    "7": {
+     "own": 7,
+     "nbr": 10,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Mar 14"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00291982",
+   "anchor": "2025-03-08",
+   "name": "Cochiti Dam",
+   "state": "NM",
+   "issued": "Friday, March 7, 2025",
+   "issued_short": "Fri, Mar 7",
+   "nb": [
+    {
+     "name": "Los Alamos",
+     "mi": 15,
+     "dx": 0.9770493175655661,
+     "dy": 24.824360000000677,
+     "snow": 3.2
+    },
+    {
+     "name": "Santa Fe",
+     "mi": 17,
+     "dx": 20.997513574713167,
+     "dy": -17.477239999999608,
+     "snow": 0.0
+    },
+    {
+     "name": "Quemazon",
+     "mi": 20,
+     "dx": -5.229023199562316,
+     "dy": 31.013752000000487,
+     "snow": null
+    },
+    {
+     "name": "Jemez Dam",
+     "mi": 21,
+     "dx": -19.15197597486681,
+     "dy": -28.141696000000064,
+     "snow": 0.0
+    },
+    {
+     "name": "Santa Fe Seton",
+     "mi": 23,
+     "dx": 36.187011761677255,
+     "dy": -4.519591999999749,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 1,
+     "nbr": 5,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Mar 8"
+    },
+    "2": {
+     "own": 1,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Mar 9"
+    },
+    "3": {
+     "own": 2,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Mar 10"
+    },
+    "5": {
+     "own": 3,
+     "nbr": 2,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Mar 12"
+    },
+    "7": {
+     "own": 4,
+     "nbr": 3,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Mar 14"
+    }
+   },
+   "er": false
+  },
+  {
+   "station": "USC00466442",
+   "anchor": "2025-03-08",
+   "name": "New Cumberland L/D",
+   "state": "WV",
+   "issued": "Friday, March 7, 2025",
+   "issued_short": "Fri, Mar 7",
+   "nb": [
+    {
+     "name": "Montgomery L&D",
+     "mi": 15,
+     "dx": 20.426169627835616,
+     "dy": 13.514248000000142,
+     "snow": 0.0
+    },
+    {
+     "name": "Moon Twp",
+     "mi": 22,
+     "dx": 34.7177191313208,
+     "dy": 0.6456560000000772,
+     "snow": 0.3
+    },
+    {
+     "name": "Pittsburgh Asos",
+     "mi": 22,
+     "dx": 34.954642391296346,
+     "dy": -4.608648000000333,
+     "snow": 3.3
+    },
+    {
+     "name": "Glenwillard Dashields L&D",
+     "mi": 22,
+     "dx": 35.68233526121935,
+     "dy": 2.5380960000004125,
+     "snow": 0.0
+    },
+    {
+     "name": "Beaver Falls",
+     "mi": 23,
+     "dx": 26.586174387183,
+     "dy": 26.349443999999888,
+     "snow": 0.0
+    }
+   ],
+   "h": {
+    "1": {
+     "own": 2,
+     "nbr": 11,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sat, Mar 8"
+    },
+    "2": {
+     "own": 3,
+     "nbr": 5,
+     "out": 0.0,
+     "yes": false,
+     "date": "Sun, Mar 9"
+    },
+    "3": {
+     "own": 4,
+     "nbr": 4,
+     "out": 0.0,
+     "yes": false,
+     "date": "Mon, Mar 10"
+    },
+    "5": {
+     "own": 4,
+     "nbr": 3,
+     "out": 0.0,
+     "yes": false,
+     "date": "Wed, Mar 12"
+    },
+    "7": {
+     "own": 5,
+     "nbr": 5,
+     "out": 0.0,
+     "yes": false,
+     "date": "Fri, Mar 14"
+    }
+   },
+   "er": false
+  }
+ ]
+}

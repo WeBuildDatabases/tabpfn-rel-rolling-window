@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ask the Station Next Door | Fresh Snow | Winter Almanac</title>
-<meta name="description" content="Fresh Snow gives TabPFN-Rel a rolling memory of linked tables, so a weather station can hear about the storm one town over. Neighbors cut next-day forecast error by __G1__% (__G1SRC__).">
+<meta name="description" content="Fresh Snow gives TabPFN-Rel a rolling memory of linked tables, so a weather station can hear about the storm one town over. After a storm next door, asking the neighbors cuts tomorrow’s forecast error by __S1__%.">
 <style>
 @font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;src:url(caslon-regular.woff2) format("woff2")}
 @font-face{font-family:"Libre Caslon Text";font-weight:700;font-display:swap;src:url(caslon-bold.woff2) format("woff2")}
@@ -30,7 +30,7 @@ header.mast:before{content:"";display:block;height:6px;background:repeating-line
 .hero{background:var(--cream);position:relative;overflow:hidden}
 .hero .wrap{position:relative;padding:46px 0 40px}
 .hero>svg{position:absolute;right:0;top:0;height:100%;width:52%}
-.hero .copy{max-width:50%}
+.hero .copy{max-width:44%}
 .eyebrow{display:block;text-transform:uppercase;letter-spacing:1.8px;color:var(--cran);font:700 12px/1.5 var(--sans)}
 h1,h2,h3{font-family:var(--serif);line-height:1.1;letter-spacing:-.03em;color:var(--pine)}
 h1{font-size:clamp(40px,5.2vw,70px);margin:10px 0 14px}
@@ -113,6 +113,26 @@ pre .c{color:#b9d0c4}
 footer{border-top:1px solid #ccd6cf;padding:22px 0 40px;font-size:14px;color:var(--mute)}
 footer a{display:inline-block;margin:4px 18px 4px 0;color:var(--ink)}
 @media(max-width:820px){.hero .copy{max-width:none}.hero>svg{position:relative;width:100%;height:46vw;display:block}.hero .wrap{padding-bottom:20px}.tiles{grid-template-columns:1fr}.play,.xmas,.cols{display:block}.card{margin-top:16px}.links{gap:14px;font-size:13px}.line span{width:44%}.line{font-size:13px}nav.tabs{gap:18px}nav.tabs a{font-size:14px}.horizon{position:sticky;top:0;z-index:5;background:#fffefa;padding:8px 0;margin:0 0 8px}.lab{font-size:15px}.lab.big{font-size:16px}}
+
+.hero .wrap{padding:30px 0 28px}
+h1{font-size:clamp(38px,4.6vw,62px)}
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px;font-size:15px;font-weight:600}
+.picker select{font:600 15px var(--sans);padding:9px 10px;border:1px solid #a3b6aa;border-radius:8px;background:#fffefa;color:inherit;max-width:100%}
+.btn{font:600 15px var(--sans);border-radius:20px;padding:9px 16px;cursor:pointer;border:1px solid var(--pine);background:var(--pine);color:#fff}
+.btn.ghost{background:#fffefa;color:var(--pine)}
+.btn.red{background:var(--cran);border-color:var(--cran)}
+.btn[hidden],.toggle[hidden],.guess[hidden],.big[hidden]{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.guess{display:flex;gap:8px;margin:4px 0 8px}
+.guess .btn{min-width:96px}
+.bar .t b.wait{color:#9aaba7}
+.dot{fill:#a32b29}
+#curve{display:block;width:100%;height:auto;margin-top:12px}
+#curve text,#decay text{font:600 11px var(--sans);fill:#536762}
+#decay{display:block;width:100%;max-width:760px;height:auto;margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin:2px 0}
+.legend i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px}
+@media(max-width:820px){.horizon button,.toggle,.btn{padding:11px 16px}}
 </style>
 </head>
 <body>
@@ -124,69 +144,55 @@ footer a{display:inline-block;margin:4px 18px 4px 0;color:var(--ink)}
 <div class="wrap"><div class="copy">
 <span class="eyebrow">TabPFN-Rel &nbsp;/&nbsp; Improve it &nbsp;/&nbsp; Fresh Snow</span>
 <h1>Ask the Station Next Door</h1>
-<p>Elf Bramble’s giant spreadsheet never had a column for “what did the neighbors see yesterday?” Neither did TabPFN-Rel. So we added one. It is a rolling memory of linked tables. Then we measured how fast a neighbor’s news goes stale.</p>
+<p>Weather stations keep diaries. Stock TabPFN-Rel reads a station’s own diary. It never reads the diary of the station next door. We added one option that does. Then we measured how long a neighbor’s news stays useful.</p>
 </div>
 <div class="tiles">
-<div class="tile"><b>0</b><span>of the 66 clues stock TabPFN-Rel builds look at a neighboring station’s weather</span></div>
-<div class="tile red"><b>__G1__%</b><span>less error in tomorrow’s forecast when a station can ask its neighbors <i style="font-style:normal;opacity:.75">(__G1SRC__)</i></span></div>
-<div class="tile"><b>__GWIN__%</b><span>less error a week ahead from the rolling windows. Tested on 40,439 past forecasts.</span></div>
+<div class="tile"><b>0 of 66</b><span>clues stock TabPFN-Rel builds that look at a neighboring station’s weather</span></div>
+<div class="tile red"><b>__S1__%</b><span>less error in tomorrow’s forecast after a storm next door. Across all forecasts: __G1__%.</span></div>
+<div class="tile"><b>__G1__% → __G7__%</b><span>how fast the neighbors’ news fades, from tomorrow to a week ahead. All numbers from TabPFN-Rel.</span></div>
 </div></div></div>
 
 <div class="wrap"><nav class="tabs" aria-label="Sections"><a href="#ask">Ask the neighbors</a><a href="#results">How it did</a><a href="#how">How it works</a></nav></div>
 <main id="main" class="wrap">
 
-<section id="ask"><span class="eyebrow">Eaton Rapids, Michigan &nbsp;/&nbsp; Friday, January 10, 2025</span>
-<h2>The storm was one town over</h2>
-<p class="lede">On Friday Battle Creek got 4 inches of new snow. Lansing’s airport got 2½. Eaton Rapids sits in between. It was still bare. Will it have at least an inch of snow on the ground? Pick how far ahead you are asking.</p>
+<section id="ask"><span class="eyebrow" id="eyebrow"></span>
+<h2 id="title">The storm was one town over</h2>
+<p class="lede" id="lede"></p>
+<div class="picker"><label for="pick">Storm</label><select id="pick"></select><button type="button" class="btn ghost" id="nextStorm">Next storm →</button></div>
 <div class="horizon" role="group" aria-label="How far ahead">__HBUTTONS__</div>
 <div class="play">
 <figure class="mapbox" id="map" style="margin:0">
-<svg viewBox="0 0 560 420" role="img" aria-label="Map of Eaton Rapids and its five nearest weather stations, with new snow reported on January 10, 2025">
-<rect width="560" height="420" fill="#e9f0ee"/>
-<path d="M0 300 Q160 250 300 300 T560 270" stroke="#c9d8d2" stroke-width="18" fill="none"/>
-<g class="nb">
-<line x1="96" y1="380" x2="389" y2="282"/><line x1="414" y1="114" x2="389" y2="282"/><line x1="445" y1="154" x2="389" y2="282"/><line x1="508" y1="118" x2="389" y2="282"/><line x1="500" y1="72" x2="389" y2="282"/>
-<circle class="n" cx="96" cy="380" r="24" fill="#a32b29"/><text class="amt" x="96" y="384" text-anchor="middle" fill="#fff" style="fill:#fff">4.3″</text>
-<circle class="n" cx="414" cy="114" r="17" fill="#a32b29"/><text class="amt" x="414" y="118" text-anchor="middle" style="fill:#fff">2.5″</text>
-<circle class="n" cx="445" cy="154" r="8" fill="#286052"/>
-<circle class="n" cx="508" cy="118" r="8" fill="#286052"/>
-<circle class="n" cx="500" cy="72" r="8" fill="#286052"/>
-<text class="lab n" x="126" y="398">Battle Creek · 33 mi</text>
-<text class="lab n" x="376" y="104" text-anchor="end">Lansing airport · 18 mi</text>
-<text class="lab n" x="434" y="172" text-anchor="end">Lansing · 15 mi</text>
-<text class="lab n" x="512" y="144" text-anchor="middle">Haslett · 22 mi</text>
-<text class="lab n" x="500" y="56" text-anchor="middle">Laingsburg · 25 mi</text>
-</g>
-<circle cx="389" cy="282" r="13" fill="#fffefa" stroke="#143e33" stroke-width="4"/>
-<text class="lab big" x="408" y="306">Eaton Rapids · bare</text>
-<text class="lab" x="20" y="28" style="fill:#536762">New snow on Friday, Jan 10 &nbsp;·&nbsp; red = snowed</text>
-</svg>
-<div class="cap">The five nearest stations within 62 miles. They come from the <code>station_neighbors</code> table. Real NOAA readings.</div>
+<svg id="mapsvg" viewBox="0 0 560 420" role="img" aria-label="Map of the station and its five nearest weather stations"></svg>
+<div class="cap" id="mapcap">The five nearest stations, from the <code>station_neighbors</code> table. Real NOAA readings.</div>
 </figure>
 <div class="card" aria-live="polite">
-<div class="q" id="q">Snow on the ground in Eaton Rapids tomorrow?</div>
-<div class="bar own"><div class="t"><span>Eaton Rapids on its own</span><b id="pOwn"></b></div><div class="track"><div class="fill" id="fOwn"></div></div></div>
+<div class="q" id="q"></div>
+<div class="guess" id="guess"><button type="button" class="btn" data-g="1">Snow</button><button type="button" class="btn ghost" data-g="0">Bare</button></div>
+<div class="bar own"><div class="t"><span>On its own history</span><b id="pOwn"></b></div><div class="track"><div class="fill" id="fOwn"></div></div></div>
 <div class="bar nbr" id="barNbr"><div class="t"><span>Asking its neighbors too</span><b id="pNbr"></b></div><div class="track"><div class="fill" id="fNbr"></div></div></div>
-<button type="button" class="toggle" id="hide" aria-pressed="false">Hide the neighbors</button>
+<div class="acts"><button type="button" class="btn red" id="askBtn">Ask the neighbors</button><button type="button" class="btn" id="reveal">What happened?</button><button type="button" class="toggle" id="hide" aria-pressed="false">Hide the neighbors</button></div>
 <p class="what" id="what"></p>
 <div class="big"><output id="gain"></output><span id="gainTxt"></span></div>
-<div class="strip" id="strip"></div>
+<svg id="curve" viewBox="0 0 400 120" aria-hidden="true"></svg>
 <div class="src" id="src"></div>
 </div></div>
 <p id="caption"></p>
-<p class="note">These are recorded forecasts from a held-out winter. No hindsight. Every model saw only readings dated before Saturday, January 11. Eaton Rapids is the median of 22 similar storm cases. We picked it as typical, not best.</p>
-<p><a href="#results">See how it did over a whole winter, and at Christmas →</a></p>
+<p class="note">These are recorded forecasts from a held-out winter. No hindsight. Each model saw only readings up to the issue date. The list holds Eaton Rapids plus 23 storms drawn at random from the __NSTORM__ in the test winter where the station was bare and a neighbor got 2 inches or more. Misses included.</p>
+<p><a href="#results">See how it did over a whole winter →</a></p>
 </section>
 
 <section id="results" hidden><span class="eyebrow">Winter 2024–25 &nbsp;/&nbsp; 40,439 past forecasts, plus one live Christmas</span>
 <h2>A week ahead: own history wins. Tomorrow: ask the neighbors.</h2>
 <p class="lede">We trained on five winters. Then we tested every week of the next one at 2,500 stations in the US and Canada. The plan, the stations and the bar for success were written down before any test result.</p>
-<h3>The neighbors’ news halves after a day and is nearly gone by day five</h3>
-<p>How much the neighbors cut the error on top of a station’s own recent readings:</p>
-<div class="tbl"><table><thead><tr><th>Forecast for</th><th>Own readings</th><th>+ Neighbors</th><th>Hand-built baseline</th><th>Neighbors’ gain (95% CI), LightGBM</th><th>Same, TabPFN-Rel</th></tr></thead><tbody>
+<h3>The neighbors’ news fades within three days</h3>
+<p>How much asking the neighbors cuts TabPFN-Rel’s forecast error. Shaded bands are 95% confidence intervals.</p>
+<div class="legend"><span><i style="background:var(--cran)"></i>After a storm next door (about __NSTORMT__ forecasts)</span><span><i style="background:#397660"></i>All forecasts (about 38,000)</span></div>
+<svg id="decay" viewBox="0 0 640 260" role="img" aria-label="Gain from asking the neighbors by days ahead"></svg>
+<p>The full numbers. The LightGBM check fills in 2 and 5 days and agrees on the shape.</p>
+<div class="tbl"><table><thead><tr><th>Forecast for</th><th>TabPFN-Rel: neighbors’ gain (95% CI)</th><th>After a storm next door</th><th>LightGBM check: gain</th><th>LightGBM error: own → + neighbors</th><th>Hand-built features</th></tr></thead><tbody>
 __HROWS__
 </tbody></table></div>
-<p class="note">Error is the Brier score (lower is better). The horizon study was added after the pre-registration and is exploratory. LightGBM uses the same features and rows; TabPFN-Rel numbers are filled in as the runs finish. Confidence intervals resample whole stations.</p>
+<p class="note">Error is the Brier score (lower is better). The horizon study was added after the pre-registration and is exploratory. TabPFN-Rel averages three seeds, except 3 days (one seed). LightGBM uses the same features and rows. Confidence intervals resample whole stations.</p>
 __HANDLINE__
 <h3>A week ahead, all 40,439 forecasts</h3>
 <p>This was the pre-registered test. Every bar below used the same rows and the same cutoffs.</p>
@@ -197,17 +203,8 @@ __SCORE__
 
 <h3>The live test: a locked Christmas forecast</h3>
 <div class="xmas"><div>
-<p>On December 20, 2026 we forecast snow cover for December 23 to 25 at all 2,500 stations. We saved the file with a fingerprint. Then we waited.</p>
-<ul class="facts">
-<li><b>Both versions forecast well.</b> Their error was half that of guessing the usual rate (0.1176 against 0.248).</li>
-<li><b>99%</b> of the 353 stations given 80% or more for Christmas Eve had snow on the ground.</li>
-<li><b>The neighbors tied.</b> The forecasts used readings from a week before each day. At that range the curve above says the neighbors barely matter. They added 1.0% on Christmas Eve (CI −0.1 to 2.1) and nothing over the three days.</li>
-<li><b>Eaton Rapids</b> got 45% for Christmas Eve and stayed bare.</li></ul></div>
-<div class="card"><div class="q">Christmas Eve, 1,378 stations graded</div>
-<div class="bar own"><div class="t"><span>Own readings</span><b>0.1176</b></div><div class="track"><div class="fill" style="width:47.4%"></div></div></div>
-<div class="bar nbr"><div class="t"><span>+ Neighbors</span><b>0.1164</b></div><div class="track"><div class="fill" style="width:46.9%"></div></div></div>
-<div class="bar"><div class="t"><span>Usual rate</span><b>0.248</b></div><div class="track"><div class="fill" style="width:100%;background:#b4c2bd"></div></div></div>
-<p class="src">Brier score. Lower is better. Graded against NOAA snow depth on December 29.</p></div></div>
+<p>On December 20, 2026 we forecast December 23 to 25 at all 2,500 stations and locked the file. Both versions had half the error of guessing the usual rate. 99% of stations given 80% or more for Christmas Eve had snow.</p></div>
+<div><p>The neighbors tied. The forecasts used readings from a week earlier. That is where the curve above says the neighbors’ news has faded. The live test agreed with the curve.</p></div></div>
 
 <h3>Where it didn’t help</h3>
 <ul class="facts">
@@ -219,7 +216,7 @@ __SCORE__
 </section>
 
 <section id="how" hidden><span class="eyebrow">TabPFN-Rel &nbsp;/&nbsp; What changed</span>
-<h2>What Bramble’s spreadsheet was missing</h2>
+<h2>What stock TabPFN-Rel could not see</h2>
 <div class="cols"><div>
 <p>Our database has three linked tables: <b>stations</b>, their <b>daily readings</b>, and <b>station_neighbors</b>, which links each station to the five nearest. Stock TabPFN-Rel builds features by following the links and summarising everything before the forecast date.</p>
 <p>That leaves two blind spots. Every summary covers <i>all</i> history, so last week’s storm counts no more than one from three winters ago. And the walk from a station to its neighbors stops at their location. It never reaches their readings.</p></div>
@@ -244,27 +241,117 @@ python src/run_ladder.py && python src/evaluate.py</code></pre><p class="note">T
 <footer class="wrap"><a href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window">Source code and README</a><a href="https://github.com/WeBuildDatabases/tabpfn-rel-rolling-window/tree/main/experiments/fresh_snow">The experiment</a><a href="https://github.com/PriorLabs/tabpfn-rel/pull/27">Pull request #27</a>
 <p>An entry for the Advent of TabPFN, TabPFN-Rel door · We Build Databases. Built on a fork of <a href="https://github.com/PriorLabs/tabpfn-rel">PriorLabs/tabpfn-rel</a> v0.0.7 (Apache-2.0). Weather data: NOAA GHCN-Daily, public domain.</p></footer>
 <script>
-const H=__H__;
+const CASES=__CASES__, G=__G__, CAP=__CAP__, HS=[1,3,7];
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-let cur=1,hidden=false;
-function draw(){const d=H[cur];
- q('#q').textContent=`Snow on the ground in Eaton Rapids ${cur===1?'tomorrow':'on '+d.date.split(', ')[1]}?`;
- q('#pOwn').textContent=d.own+'%';q('#fOwn').style.width=d.own+'%';
- q('#pNbr').textContent=hidden?'–':d.nbr+'%';q('#fNbr').style.width=(hidden?0:d.nbr)+'%';
- q('#barNbr').classList.toggle('off',hidden);
- q('#what').innerHTML=`<b>What happened:</b> ${d.out} inches on the ground on ${d.date}.`;
- q('#gain').textContent=d.gain.toFixed(1)+'%';
- q('#gainTxt').innerHTML=`less error from asking the neighbors, across about 40,000 forecasts this far ahead <span class="note">(95% CI ${d.lo} to ${d.hi})</span>`;
- q('#src').textContent=`Forecasts and gain: ${d.src}.`;
- q('#caption').textContent=d.cap;
- const hs=[1,2,3,5,7],nm={1:'1d',2:'2d',3:'3d',5:'5d',7:'7d'};
- q('#strip').innerHTML='<span class=k>Days ahead</span>'+hs.map(h=>`<span class="${h===cur?'on':''}">${nm[h]}</span>`).join('')+'<span class=k>On its own</span>'+hs.map(h=>`<span>${H[h].own}%</span>`).join('')+'<span class=k>+ Neighbors</span>'+hs.map(h=>`<span class="${h===cur?'on':''}">${H[h].nbr}%</span>`).join('');
- const op=Math.max(.12,Math.min(1,d.gain/7.5));all('.nb line').forEach(l=>l.style.opacity=op);
- q('#map').classList.toggle('hide',hidden);
- all('.horizon button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.h)===cur));}
-all('.horizon button').forEach(b=>b.onclick=()=>{cur=Number(b.dataset.h);draw()});
-q('#hide').onclick=function(){hidden=!hidden;this.setAttribute('aria-pressed',hidden);this.textContent=hidden?'Ask the neighbors again':'Hide the neighbors';draw()};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S={c:0,h:1,stage:0,guess:null,hidden:false};
+const HL={1:'Tomorrow',3:'3 days',7:'A week'};
+
+function geom(c){
+ const pts=c.nb.map(n=>({...n,x:n.dx,y:-n.dy}));
+ const xs=pts.map(p=>p.x).concat(0),ys=pts.map(p=>p.y).concat(0);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const sc=Math.min(330/Math.max(x1-x0,1),280/Math.max(y1-y0,1),12);
+ const cx=280-(x0+x1)/2*sc,cy=228-(y0+y1)/2*sc;
+ pts.forEach(p=>{p.X=cx+p.x*sc;p.Y=cy+p.y*sc});
+ return {pts,T:{X:cx,Y:cy}};
+}
+function rad(s){return s==null?7:s>=1?Math.min(26,10+4*Math.sqrt(s)):s>0?9:7}
+function drawMap(){
+ const c=CASES[S.c],d=c.h[S.h],svg=q('#mapsvg');svg.innerHTML='';
+ const {pts,T}=geom(c);
+ el('rect',{width:560,height:420,fill:'#e9f0ee'},svg);
+ const t=el('text',{class:'lab',x:20,y:28,style:'fill:#536762'},svg);t.textContent=`New snow on ${c.issued_short} · red = snowed`;
+ const g=el('g',{class:'nb'},svg);
+ const op=S.stage>=2&&!S.hidden?Math.max(.15,Math.min(1,G[S.h].storm[0]/G[1].storm[0])):0;
+ pts.forEach(p=>{const l=el('line',{x1:p.X,y1:p.Y,x2:T.X,y2:T.Y},g);l.style.opacity=op});
+ const obs=pts.map(p=>{const r=rad(p.snow);return[p.X-r,p.Y-r,p.X+r,p.Y+r]}).concat([[T.X-14,T.Y-14,T.X+14,T.Y+14],[14,14,300,34]]);
+ const ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+ const place=(x,y,r,lab,big)=>{const w=lab.length*(big?7.6:6.6),h=big?16:13,c=[[x+r+5,y+4,'start'],[x-r-5,y+4,'end'],[x,y-r-6,'middle'],[x,y+r+14,'middle'],[x+r+3,y-r-2,'start'],[x-r-3,y-r-2,'end'],[x+r+3,y+r+12,'start'],[x-r-3,y+r+12,'end']];
+  let best=null;c.forEach(([tx,ty,a],k)=>{const x0=a==='start'?tx:a==='end'?tx-w:tx-w/2,b=[x0,ty-h+3,x0+w,ty+3];
+   let sc=obs.reduce((t,o)=>t+ov(b,o),0)+k*2;if(b[0]<4||b[2]>556||b[1]<4||b[3]>416)sc+=5000;if(!best||sc<best.sc)best={sc,tx,ty,a,b}});
+  obs.push(best.b);return best};
+ pts.forEach(p=>{
+  const r=rad(p.snow),fill=p.snow==null?'none':p.snow>=1?'#a32b29':p.snow>0?'#d98c86':'#286052';
+  el('circle',{class:'n',cx:p.X,cy:p.Y,r,fill,stroke:p.snow==null?'#8a9c97':'none','stroke-width':2},g);
+  if(p.snow>=1&&r>=14){const a=el('text',{class:'amt',x:p.X,y:p.Y+4,'text-anchor':'middle',style:'fill:#fff'},g);a.textContent=p.snow+'″'}
+ });
+ const rev=S.stage>=3,yes=d.yes;
+ const tt=rev?`${c.name} · ${yes?d.out+'″ on '+d.date:'bare on '+d.date}`:`${c.name} · bare`,tp=place(T.X,T.Y,16,tt,true);
+ pts.forEach(p=>{const lab=`${p.name.slice(0,24)} · ${p.mi} mi${p.snow==null?' · no report':''}`,b=place(p.X,p.Y,rad(p.snow),lab,false);
+  const lb=el('text',{class:'lab n',x:b.tx,y:b.ty,'text-anchor':b.a},g);lb.textContent=lab;});
+ el('g',{id:'dots'},svg);
+ el('circle',{class:'tgt',cx:T.X,cy:T.Y,r:rev&&d.out>0?Math.max(13,rad(d.out)):13,fill:rev&&yes?'#a32b29':'#fffefa',stroke:'#143e33','stroke-width':4},svg);
+ if(rev&&d.out>=1){const a=el('text',{class:'amt',x:T.X,y:T.Y+4,'text-anchor':'middle',style:'fill:#fff'},svg);a.textContent=d.out+'″'}
+ const tl=el('text',{class:'lab big',x:tp.tx,y:tp.ty,'text-anchor':tp.a},svg);tl.textContent=tt;
+ svg.setAttribute('aria-label',`Map of ${c.name} and its five nearest weather stations, with new snow on ${c.issued_short}`);
+ q('#map').classList.toggle('hide',S.hidden);
+ return {pts,T};
+}
+function flow(){
+ if(RM)return;const {pts,T}=drawMap(),g=q('#dots'),n=S.h===1?3:S.h===3?2:1,src=pts.filter(p=>p.snow>=1);
+ const ds=[];src.forEach(p=>{for(let i=0;i<n;i++)ds.push({p,d:i*220,e:el('circle',{class:'dot',r:5,cx:p.X,cy:p.Y},g)})});
+ const t0=performance.now(),D=1100;
+ (function step(t){const k=t-t0;let live=false;
+  ds.forEach(o=>{const u=Math.min(1,Math.max(0,(k-o.d)/D));if(u<1)live=true;
+   o.e.setAttribute('cx',o.p.X+(T.X-o.p.X)*u);o.e.setAttribute('cy',o.p.Y+(T.Y-o.p.Y)*u);o.e.style.opacity=u>=1?0:1});
+  if(live)requestAnimationFrame(step);else g.innerHTML='';})(t0);
+}
+function curve(svg,W,H,hl){
+ svg.innerHTML='';const L=46,R=W-24,T=18,B=H-26,X=h=>L+(R-L)*(HS.indexOf(h)/2),mx=45,Y=v=>B-(B-T)*Math.max(0,v)/mx;
+ [0,10,20,30,40].forEach(v=>{el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'#dde6e1'},svg);const t=el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},svg);t.textContent=v+'%'});
+ HS.forEach(h=>{const t=el('text',{x:X(h),y:H-6,'text-anchor':'middle'},svg);t.textContent=HL[h]});
+ [['storm','#a32b29'],['all','#397660']].forEach(([k,col])=>{
+  const up=HS.map(h=>`${X(h)},${Y(G[h][k][2])}`),dn=HS.slice().reverse().map(h=>`${X(h)},${Y(G[h][k][1])}`);
+  el('polygon',{points:up.concat(dn).join(' '),fill:col,opacity:.13},svg);
+  el('polyline',{points:HS.map(h=>`${X(h)},${Y(G[h][k][0])}`).join(' '),fill:'none',stroke:col,'stroke-width':3},svg);
+  HS.forEach(h=>{const on=h===hl;el('circle',{cx:X(h),cy:Y(G[h][k][0]),r:on?7:4,fill:col},svg);
+   if(on||!hl){const last=h===7,t=el('text',{x:X(h)+(last?-9:9),y:Y(G[h][k][0])+(k==='storm'?-9:16),'text-anchor':last?'end':'start',style:`fill:${col};font-weight:700`},svg);t.textContent=G[h][k][0].toFixed(1)+'%'}});
+ });
+}
+function draw(){
+ const c=CASES[S.c],d=c.h[S.h],st=S.stage;
+ q('#eyebrow').innerHTML=`${c.name}, ${c.state} &nbsp;/&nbsp; ${c.issued}`;
+ q('#title').textContent=c.er?'The storm was one town over':`Storm next door: ${c.name}, ${c.state}`;
+ const top=c.nb.filter(n=>n.snow!=null).sort((a,b)=>b.snow-a.snow)[0];
+ q('#lede').textContent=`On ${c.issued.split(',')[0]} ${top.name} got ${top.snow} inches of new snow, ${top.mi} miles away. ${c.name} was still bare. Will it have at least an inch of snow on the ground? Make your guess, then ask the model.`;
+ q('#q').textContent=`Snow on the ground in ${c.name} ${S.h===1?'tomorrow':'on '+d.date}?`;
+ q('#guess').hidden=st>0;
+ const showOwn=st>=1,showN=st>=2&&!S.hidden;
+ q('#pOwn').textContent=showOwn?d.own+'%':'?';q('#pOwn').classList.toggle('wait',!showOwn);q('#fOwn').style.width=(showOwn?d.own:0)+'%';
+ q('#pNbr').textContent=showN?d.nbr+'%':st>=2?'–':'?';q('#pNbr').classList.toggle('wait',!showN);q('#fNbr').style.width=(showN?d.nbr:0)+'%';
+ q('#barNbr').classList.toggle('off',S.hidden);
+ q('#askBtn').hidden=st!==1;q('#reveal').hidden=st!==2;q('#hide').hidden=st<2;
+ const gs=S.guess===null?'':`You said ${S.guess?'snow':'bare'}. `;
+ if(st===0)q('#what').innerHTML='Snow or bare? Pick one.';
+ else if(st<3)q('#what').innerHTML=`${gs}${st===1?'Stock-style TabPFN-Rel reads only this station’s own past readings.':'Now it also reads the neighbors’ last 7 and 30 days.'}`;
+ else{const right=S.guess===null?'':(S.guess===(d.yes?1:0)?'You were right. ':'You were wrong. ');
+  q('#what').innerHTML=`<b>What happened:</b> ${d.yes?d.out+' inches':'no snow cover'} on ${d.date}. ${right}`;}
+ q('div.big').hidden=st<3;
+ const gg=G[S.h].storm;
+ q('#gain').textContent=gg[0].toFixed(0)+'%';
+ q('#gainTxt').innerHTML=`less error from asking the neighbors, across all __NSTORMT__ storms like this one, ${S.h===1?'tomorrow':HL[S.h].toLowerCase()+' ahead'} <span class="note">(95% CI ${gg[1].toFixed(0)} to ${gg[2].toFixed(0)}). All forecasts: ${G[S.h].all[0].toFixed(1)}%.</span>`;
+ q('#src').textContent=`Forecasts: TabPFN-Rel on hosted TabPFN-4, own rolling windows vs + neighbor windows, seeds averaged${S.h===3?' (3 days: one seed)':''}.`;
+ q('#caption').textContent=CAP[S.h];
+ all('.horizon button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.h)===S.h));
+ q('#hide').setAttribute('aria-pressed',S.hidden);q('#hide').textContent=S.hidden?'Ask the neighbors again':'Hide the neighbors';
+ q('#pick').value=S.c;
+ curve(q('#curve'),400,120,S.h);
+ drawMap();
+}
+q('#pick').innerHTML=CASES.map((c,i)=>`<option value="${i}">${c.name}, ${c.state} · ${c.issued_short}${c.er?' (featured)':''}</option>`).join('');
+const go=i=>{S={...S,c:i,stage:0,guess:null,hidden:false};draw()};
+q('#pick').onchange=e=>go(Number(e.target.value));
+q('#nextStorm').onclick=()=>go((S.c+1)%CASES.length);
+all('#guess button').forEach(b=>b.onclick=()=>{S.guess=Number(b.dataset.g);S.stage=1;draw()});
+q('#askBtn').onclick=()=>{S.stage=2;S.hidden=false;draw();flow()};
+q('#reveal').onclick=()=>{S.stage=3;draw()};
+q('#hide').onclick=()=>{S.hidden=!S.hidden;draw();if(!S.hidden)flow()};
+all('.horizon button').forEach(b=>b.onclick=()=>{S.h=Number(b.dataset.h);draw();if(S.stage>=2&&!S.hidden)flow()});
 draw();
+curve(q('#decay'),640,260,0);
 const tabs=['ask','results','how'];
 function show(scroll){const h=location.hash.slice(1);const id=tabs.includes(h)?h:'ask';
  all('main section').forEach(s=>s.hidden=s.id!==id);

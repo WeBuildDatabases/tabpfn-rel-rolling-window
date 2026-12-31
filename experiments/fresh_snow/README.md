@@ -62,6 +62,44 @@ The linked-window rung (R4) was refit after review fixes to `windows.py`
 count once). The numbers above come from the fixed code. The three strict-check
 dates used the earlier version.
 
+## How long does a neighbour's news last?
+
+Added after the pre-registered study, so treat it as exploratory. Same rows,
+same window features, label moved to 1, 2, 3, 5 and 7 days ahead. LightGBM,
+3 seeds; CIs resample whole stations.
+
+| Forecast for | Own windows | + Neighbours | Hand-built (53 features) | Neighbours' gain (95% CI) |
+|---|---|---|---|---|
+| Tomorrow | 0.0344 | 0.0318 | 0.0346 | 7.5% (5.8 to 9.1) |
+| 2 days | 0.0503 | 0.0485 | 0.0513 | 3.7% (2.9 to 4.6) |
+| 3 days | 0.0668 | 0.0644 | 0.0674 | 3.5% (2.9 to 4.1) |
+| 5 days | 0.0913 | 0.0903 | 0.0907 | 1.1% (0.8 to 1.4) |
+| A week | 0.1134 | 0.1118 | 0.1134 | 1.4% (1.2 to 1.6) |
+
+The neighbours' signal is strongest tomorrow and fades in about three days.
+The hand-built baseline (own and neighbour summaries, distance-weighted
+neighbour snow, past labels, plus stock DFS) did worse than the generic
+windows with neighbours at every horizon. Eaton Rapids on 10 Jan, asked about
+the next day: own windows 7%, with neighbours 63%; it had 3 in on 11 Jan.
+
+Scripts: `src/horizon_lgbm.py`, `src/hand_baseline.py`. Results:
+`results/horizon/`.
+
+## Live test: Christmas 2026
+
+On 20 Dec 2026 we forecast 23, 24 and 25 Dec for all 2,500 stations (one
+seed each of own windows and with neighbours, about 504k credits), saved the
+file with a SHA-256 fingerprint and graded it on 29 Dec against NOAA. Both
+versions scored 0.118 overall against 0.248 for the usual rate. The neighbours
+tied a week ahead, as the horizon study predicts. Of 353 stations given 80% or
+more for Christmas Eve, 99% had snow.
+
+## The page
+
+`docs/index.html` is built by `page/build_page.py` from `page/page_template.html`.
+It reads the result files and per-row predictions from the full working
+directory (the `.npy` prediction files are not committed).
+
 ## Reproduce
 
 Run from this folder, with the package installed (`pip install -e "../..[api]"`)

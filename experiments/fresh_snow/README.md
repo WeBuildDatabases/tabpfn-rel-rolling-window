@@ -47,28 +47,28 @@ cutoffs for every rung. CIs are 95% paired bootstraps over stations.
 
 On three pre-chosen dates under the strict frozen-snapshot protocol, linked
 windows scored best each time (0.095, 0.109, 0.172 against own windows' 0.101,
-0.111, 0.184). On 1,270 forecasts where a neighbour got at least 2 inches of new
+0.111, 0.184). On 1,270 forecasts where a neighbor got at least 2 inches of new
 snow and the station got none, linked windows cut error by 9.5% against own
 windows.
 
 **Example.** Eaton Rapids, Michigan, forecast issued 10 Jan 2025 for 17 Jan. The
-station was bare; neighbours had 2.5 to 4.3 in of new snow. Stock said 19%, own
+station was bare; neighbors had 2.5 to 4.3 in of new snow. Stock said 19%, own
 windows 37%, linked windows 41%. There were 4 in on the ground on 17 Jan.
 
 Result files: [`results/`](results/) (`results.json` holds every number above).
 
 The linked-window rung (R4) was refit after review fixes to `windows.py`
-(a neighbour with no recent readings now counts as zero, and duplicate links
+(a neighbor with no recent readings now counts as zero, and duplicate links
 count once). The numbers above come from the fixed code. The three strict-check
 dates used the earlier version.
 
-## How long does a neighbour's news last?
+## How long does a neighbor's news last?
 
 Added after the pre-registered study, so treat it as exploratory. Same rows,
 same window features, label moved to 1, 2, 3, 5 and 7 days ahead. LightGBM,
 3 seeds; CIs resample whole stations.
 
-| Forecast for | Own windows | + Neighbours | Hand-built (53 features) | Neighbours' gain (95% CI) |
+| Forecast for | Own windows | + Neighbors | Hand-built (53 features) | Neighbors' gain (95% CI) |
 |---|---|---|---|---|
 | Tomorrow | 0.0344 | 0.0318 | 0.0346 | 7.5% (5.8 to 9.1) |
 | 2 days | 0.0503 | 0.0485 | 0.0513 | 3.7% (2.9 to 4.6) |
@@ -76,11 +76,11 @@ same window features, label moved to 1, 2, 3, 5 and 7 days ahead. LightGBM,
 | 5 days | 0.0913 | 0.0903 | 0.0907 | 1.1% (0.8 to 1.4) |
 | A week | 0.1134 | 0.1118 | 0.1134 | 1.4% (1.2 to 1.6) |
 
-The neighbours' signal is strongest tomorrow and fades in about three days.
-The hand-built baseline (own and neighbour summaries, distance-weighted
-neighbour snow, past labels, plus stock DFS) did worse than the generic
-windows with neighbours at every horizon. Eaton Rapids on 10 Jan, asked about
-the next day: own windows 7%, with neighbours 63%; it had 3 in on 11 Jan.
+The neighbors' signal is strongest tomorrow and fades in about three days.
+The hand-built baseline (own and neighbor summaries, distance-weighted
+neighbor snow, past labels, plus stock DFS) did worse than the generic
+windows with neighbors at every horizon. Eaton Rapids on 10 Jan, asked about
+the next day: own windows 7%, with neighbors 63%; it had 3 in on 11 Jan.
 
 Scripts: `src/horizon_lgbm.py`, `src/hand_baseline.py`. Results:
 `results/horizon/`.
@@ -88,9 +88,9 @@ Scripts: `src/horizon_lgbm.py`, `src/hand_baseline.py`. Results:
 ## Live test: Christmas 2026
 
 On 20 Dec 2026 we forecast 23, 24 and 25 Dec for all 2,500 stations (one
-seed each of own windows and with neighbours, about 504k credits), saved the
+seed each of own windows and with neighbors, about 504k credits), saved the
 file with a SHA-256 fingerprint and graded it on 29 Dec against NOAA. Both
-versions scored 0.118 overall against 0.248 for the usual rate. The neighbours
+versions scored 0.118 overall against 0.248 for the usual rate. The neighbors
 tied a week ahead, as the horizon study predicts. Of 353 stations given 80% or
 more for Christmas Eve, 99% had snow.
 

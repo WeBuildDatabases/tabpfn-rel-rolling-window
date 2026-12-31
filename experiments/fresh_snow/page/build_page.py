@@ -45,11 +45,11 @@ outcome_in = {1: 3, 2: 3, 3: 3, 5: 5, 7: 4}
 dates = {1: "Saturday, Jan 11", 2: "Sunday, Jan 12", 3: "Monday, Jan 13", 5: "Wednesday, Jan 15", 7: "Friday, Jan 17"}
 labels = {1: "Tomorrow", 2: "2 days", 3: "3 days", 5: "5 days", 7: "A week"}
 captions = {
-    1: "Battle Creek’s 4 inches fell today. Tomorrow the storm reaches Eaton Rapids, and the neighbours already know.",
-    2: "Two days out, the neighbours’ snow still says a lot.",
-    3: "Three days out, the signal is fading.",
-    5: "By day five, today’s storm is mostly history.",
-    7: "A week out, the neighbours are old news. The station’s own history carries the forecast.",
+    1: "Battle Creek got 4 inches today. Tomorrow the storm reaches Eaton Rapids. The neighbors already know.",
+    2: "Two days out the neighbors’ snow still says a lot.",
+    3: "Three days out the signal is fading.",
+    5: "By day five today’s storm is mostly history.",
+    7: "A week out the neighbors are old news. The station’s own history carries the forecast.",
 }
 H = {}
 for h in (1, 2, 3, 5, 7):
@@ -67,7 +67,7 @@ for h in (1, 2, 3, 5, 7):
               float(np.mean([np.load(R / f"ladder/pred_R4_nbr_s{s}.npy")[ER_ROW] for s in (0, 1, 2)])),
               g_nbr7[0])
     if tp:
-        src += (f". TabPFN-Rel at this horizon: {round(tp[0]*100)}% on its own, {round(tp[1]*100)}% with neighbours, "
+        src += (f". TabPFN-Rel at this horizon: {round(tp[0]*100)}% on its own, {round(tp[1]*100)}% with neighbors, "
                 f"{tp[2]:.1f}% less error overall")
     H[h] = dict(label=labels[h], date=dates[h], own=round(own * 100), nbr=round(nbr * 100),
                 gain=round(g, 1), lo=round(lo, 1), hi=round(hi, 1), src=src,
@@ -88,7 +88,7 @@ if hand7:
 score += [
     ("Our windows + LightGBM", lgb7, "ref"),
     ("+ own readings, last 7 and 30 days", b["R3_own"], ""),
-    ("+ neighbours’ readings (Fresh Snow)", b["R4_nbr"], "best"),
+    ("+ neighbors’ readings (Fresh Snow)", b["R4_nbr"], "best"),
 ]
 score.sort(key=lambda t: -t[1])
 mx = max(v for _, v, _ in score)
@@ -112,9 +112,10 @@ horizon_rows = "\n".join(rows)
 hand_line = ""
 if hand:
     beats = [h for h in hand if hand[h]["brier_hand_gbdt"] > lg[h]["brier_R4"]]
-    hand_line = (f"<p>The hand-built version (53 features an analyst would write: own and neighbour summaries, "
-                 f"distance-weighted neighbour snow, past labels) scored worse than our generic windows with neighbours at "
-                 f"all {len(beats)} of {len(hand)} horizons, on the same model and rows. Writing the features by hand did no better than the generic step.</p>" if len(beats) == len(hand) else f"{len(beats)} of {len(hand)} horizons, on the same model and rows.</p>")
+    n = "all 5" if len(beats) == len(hand) else f"{len(beats)} of {len(hand)}"
+    hand_line = (f"<p>We also built features by hand. That gave 53 columns an analyst would write. "
+                 f"They covered own and neighbor summaries plus distance-weighted neighbor snow and past labels. "
+                 f"They scored worse than our generic windows at {n} horizons. Same model. Same rows.</p>")
 
 HERO = Path(__file__).with_name("hero_svg.html").read_text()
 page = (Path(__file__).with_name("page_template.html")).read_text()

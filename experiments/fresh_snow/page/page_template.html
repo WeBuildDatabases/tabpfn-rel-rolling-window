@@ -323,9 +323,9 @@ function draw(){
  q('#guess').hidden=st>0;
  const showOwn=st>=1,showN=st>=2&&!S.hidden;
  q('#pOwn').textContent=showOwn?d.own+'%':'?';q('#pOwn').classList.toggle('wait',!showOwn);q('#fOwn').style.width=(showOwn?d.own:0)+'%';
- q('#pNbr').textContent=showN?d.nbr+'%':st>=2?'–':'?';q('#pNbr').classList.toggle('wait',!showN);q('#fNbr').style.width=(showN?d.nbr:0)+'%';
+ const pend=S.pending&&showN;q('#pNbr').textContent=pend?'…':showN?d.nbr+'%':st>=2?'–':'?';q('#pNbr').classList.toggle('wait',!showN||pend);q('#fNbr').style.width=(showN&&!pend?d.nbr:0)+'%';
  q('#barNbr').classList.toggle('off',S.hidden);
- q('#askBtn').hidden=st!==1;q('#reveal').hidden=st!==2;q('#hide').hidden=st<2;
+ q('#askBtn').hidden=st!==1;q('#reveal').hidden=st!==2||S.pending;q('#hide').hidden=st<2;
  const gs=S.guess===null?'':`You said ${S.guess?'snow':'bare'}. `;
  if(st===0)q('#what').innerHTML='Snow or bare? Pick one.';
  else if(st<3)q('#what').innerHTML=`${gs}${st===1?'Stock-style TabPFN-Rel reads only this station’s own past readings.':'Now it also reads the neighbors’ last 7 and 30 days.'}`;
@@ -345,14 +345,17 @@ function draw(){
  drawMap();
 }
 q('#pick').innerHTML=CASES.map((c,i)=>`<option value="${i}">${c.name}, ${c.state} · ${c.issued_short}${c.er?' (featured)':''}</option>`).join('');
-const go=i=>{S={...S,c:i,stage:0,guess:null,hidden:false};draw()};
+const go=i=>{tk++;S={...S,c:i,stage:0,guess:null,hidden:false,pending:false};draw()};
 q('#pick').onchange=e=>go(Number(e.target.value));
 q('#nextStorm').onclick=()=>go((S.c+1)%CASES.length);
 all('#guess button').forEach(b=>b.onclick=()=>{S.guess=Number(b.dataset.g);S.stage=1;draw()});
-q('#askBtn').onclick=()=>{S.stage=2;S.hidden=false;draw();flow()};
+let tk=0;function arrive(){const id=++tk;if(RM){S.pending=false;draw();return}S.pending=true;draw();flow();
+ setTimeout(()=>{if(id!==tk)return;S.pending=false;draw();const v=CASES[S.c].h[S.h].nbr,t0=performance.now(),e=q('#pNbr');
+  (function up(t){const u=Math.min(1,(t-t0)/450);e.textContent=Math.round(v*u)+'%';if(u<1&&id===tk)requestAnimationFrame(up);else e.textContent=v+'%'})(t0)},1200)}
+q('#askBtn').onclick=()=>{S.stage=2;S.hidden=false;arrive()};
 q('#reveal').onclick=()=>{S.stage=3;draw()};
-q('#hide').onclick=()=>{S.hidden=!S.hidden;draw();if(!S.hidden)flow()};
-all('.horizon button').forEach(b=>b.onclick=()=>{S.h=Number(b.dataset.h);draw();if(S.stage>=2&&!S.hidden)flow()});
+q('#hide').onclick=()=>{S.hidden=!S.hidden;if(S.hidden){tk++;S.pending=false;draw()}else arrive()};
+all('.horizon button').forEach(b=>b.onclick=()=>{S.h=Number(b.dataset.h);if(S.stage===2&&!S.hidden)arrive();else{draw();if(S.stage>=2&&!S.hidden)flow()}});
 draw();
 curve(q('#decay'),640,260,0);
 const tabs=['ask','results','how'];

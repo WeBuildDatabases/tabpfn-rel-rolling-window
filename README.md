@@ -6,12 +6,19 @@
 [![Documentation](https://img.shields.io/badge/docs-priorlabs.ai-blue)](https://docs.priorlabs.ai/capabilities/relational)
 [![Discord](https://img.shields.io/discord/1285598202732482621?color=7289da&label=Discord&logo=discord&logoColor=ffffff)](https://discord.gg/BHnX2Ptf4j)
 
+> **Fresh Snow, a TabPFN-Rel Challenge entry:**
+> [▶ Watch the 2½-minute video](https://youtu.be/sEMGLEdLiG0) ·
+> [Play the page: guess snow or bare, then ask the neighbors](https://webuilddatabases.github.io/tabpfn-rel-rolling-window/)
+>
+> After a storm next door, asking the neighbors cuts TabPFN-Rel's next-day
+> forecast error by about 30% (95% CI 20 to 41).
+
 > [!NOTE]
 > **This is a fork of [PriorLabs/tabpfn-rel](https://github.com/PriorLabs/tabpfn-rel)
 > (v0.0.7) that adds opt-in rolling time-window features (`window_days`).**
 > Each prediction can see the last N days of its own history and of linked rows,
-> such as a weather station's neighbours. On a US snow forecast it cut error by
-> about 13% against stock with past labels on. See
+> such as a weather station's neighbors. On a US snow forecast it cut week-ahead error by
+> 12.8% against stock with its past-label option on. See
 > [Rolling time windows](#rolling-time-windows-this-fork) and
 > [`experiments/fresh_snow`](experiments/fresh_snow/).
 > The feature is offered upstream as

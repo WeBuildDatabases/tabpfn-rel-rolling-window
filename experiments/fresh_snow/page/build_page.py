@@ -73,9 +73,16 @@ score = [
 ]
 score.sort(key=lambda t: -t[1])
 mx = max(v for _, v, _ in score)
-score_html = "\n".join(
-    f'<div class="line {c}"><span>{n}</span><div><i style="width:{v / mx * 100:.1f}%"></i></div><b>{v:.3f}</b></div>'
-    for n, v, c in score)
+w2 = b["R2_lags"] / mx * 100
+def bar(n, v, c):
+    w = v / mx * 100
+    gap = (f'<em class="gap" style="left:{w:.1f}%;width:{w2 - w:.1f}%"></em>' if c == "best" else "")
+    tick = '<em class="tick"></em>' if n.startswith("+ its past-label") else ""
+    c = c + " from" if tick else c
+    return f'<div class="line {c}"><span>{n}</span><div><i style="width:{w:.1f}%">{tick}</i>{gap}</div><b>{v:.3f}</b></div>'
+score_html = "\n".join(bar(*t) for t in score)
+score_html += (f'\n<div class="line gapnote"><span></span><div><p style="margin-left:{w2 * 0 + (b["R4_nbr"] / mx * 100):.1f}%">'
+               f'<b>{g_win[0]:.1f}% less error</b> than the past-label option</p></div><b></b></div>')
 
 rows = []
 for h in (1, 2, 3, 5, 7):
@@ -106,6 +113,7 @@ page = (page.replace("__CASES__", json.dumps(CASES, ensure_ascii=False, separato
         .replace("__HROWS__", horizon_rows)
         .replace("__HANDLINE__", hand_line)
         .replace("__GWIN__", f"{g_win[0]:.1f}")
+        .replace("__GSTOCK__", f"{(b['R1_stock'] - b['R4_nbr']) / b['R1_stock'] * 100:.1f}")
         .replace("__GWINCI__", f"{g_win[1]:.1f}–{g_win[2]:.1f}")
         .replace("__S1__", f"{G[1]['storm'][0]:.0f}")
         .replace("__S1CI__", f"{G[1]['storm'][1]:.0f}–{G[1]['storm'][2]:.0f}")

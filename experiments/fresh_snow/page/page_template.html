@@ -94,6 +94,12 @@ p{max-width:72ch;margin:12px 0}
 .line.ref i{background:#9aaba7}
 .line.best i{background:var(--cran)}
 .line.best span{font-weight:700}
+.line div{position:relative}
+.line .gap{position:absolute;top:0;height:16px;border:2px dashed var(--cran);border-left:0;background:repeating-linear-gradient(135deg,#a32b2922 0 4px,transparent 4px 8px)}
+.line .tick{float:right;width:0;height:16px;border-right:2px dashed var(--cran)}
+.line.gapnote{margin-top:-4px}.line.gapnote div{background:none}.line.gapnote p{margin:0;font-size:14px;color:var(--cran)}
+.line.from span{font-weight:700}
+@media(max-width:820px){.line.gapnote p{margin-left:0!important}}
 .line b{min-width:48px}
 .tbl{overflow-x:auto;background:linear-gradient(90deg,#fffefa 30%,rgba(255,254,250,0)) left/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.14),transparent) right/12px 100% no-repeat scroll}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
@@ -196,12 +202,12 @@ __HROWS__
 </tbody></table></div>
 <p class="note">Error is the Brier score (lower is better). The horizon study was added after the pre-registration and is exploratory. TabPFN-Rel averages three seeds, except 3 days (one seed). LightGBM uses the same features and rows. Confidence intervals resample whole stations.</p>
 __HANDLINE__
-<h3>A week ahead, all 40,439 forecasts</h3>
-<p>This was the pre-registered test. Every bar below used the same rows and the same cutoffs.</p>
+<h3>A week ahead: __GWIN__% less error than TabPFN-Rel’s best existing setting</h3>
+<p>This was the pre-registered test on all 40,439 forecasts. Every bar used the same rows and cutoffs. The best setting TabPFN-Rel already had is its past-label option. Fresh Snow takes error from 0.117 down to 0.102. That is the red dashed gap.</p>
 <div id="score">
 __SCORE__
 </div>
-<p class="note">Brier score. Lower is better. Gray bars are baselines. Stock TabPFN-Rel trails the usual-rate baseline because its summaries cover all of history. They say little about this week. TabPFN-Rel bars use hosted TabPFN-4 and average three seeds. The windows cut error by __GWIN__% (95% CI __GWINCI__%) against stock TabPFN-Rel with its past-label option on. The neighbors add __NBR7__% on top of that a week out. That passed the pre-registered bar. But it is small.</p>
+<p class="note">Brier score. Lower is better. Gray bars are baselines. Stock TabPFN-Rel trails the usual-rate baseline because its summaries cover all of history. They say little about this week. TabPFN-Rel bars use hosted TabPFN-4 and average three seeds. The __GWIN__% (95% CI __GWINCI__%) compares the past-label option (0.117) with Fresh Snow (0.102). Against plain stock TabPFN-Rel (0.137) the cut is __GSTOCK__%. The neighbors add __NBR7__% on top of that a week out. That passed the pre-registered bar. But it is small.</p>
 
 <h3>The live test: a locked Christmas forecast</h3>
 <div class="xmas"><div>
